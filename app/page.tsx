@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { etymologies } from "./data/etymologies";
 import { HomeIntro } from "./components/HomeIntro";
+import { BackgroundDialog } from "./components/BackgroundDialog";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { LetterShell } from "./components/LetterShell";
@@ -62,20 +63,16 @@ export default async function MainPage() {
             {linkifyText(`${person.letter} ${person.inspiration}`, linkedReferences)}
           </p>
           <p className="body-copy">{person.researchInterests}</p>
-          <details className="background-disclosure">
-            <summary>
-              Education &amp; background
-              <span className="background-disclosure__indicator" aria-hidden="true" />
-            </summary>
+          <BackgroundDialog>
             <div className="background-markdown">
               {backgroundSections.map(({ heading, body }) => (
                 <section key={heading}>
-                  <h2>{heading}</h2>
+                  <h3>{heading}</h3>
                   <p>{body}</p>
                 </section>
               ))}
             </div>
-          </details>
+          </BackgroundDialog>
         </div>
 
         <div className="portrait-stack" aria-label="Portrait composition">
