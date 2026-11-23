@@ -1,0 +1,199 @@
+.contact-page .contact-map__item {
+  height: auto;
+  min-height: 50px;
+}
+
+.contact-channel__logo {
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.contact-channel__nomos-logo {
+  display: block;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border-radius: 50%;
+  filter: grayscale(1) brightness(1.4);
+}
+
+.contact-channel__main {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.contact-channel__link {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.contact-channel__link::-webkit-details-marker { display: none; }
+.contact-channel__link em { overflow-wrap: anywhere; }
+.contact-channel__link em { align-self: flex-start; max-width: 100%; }
+.contact-map__item--right .contact-channel__link em { align-self: flex-end; }
+
+.contact-channel__copy {
+  flex: 0 0 28px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+  opacity: 1;
+  touch-action: manipulation;
+  transition: opacity 160ms ease;
+}
+
+.contact-channel__copy:hover { color: var(--ink); background: #ffffff0d; }
+.contact-map__item:hover .contact-channel__copy,
+.contact-map__item:focus-within .contact-channel__copy,
+.contact-channel__copy[data-copied="true"] { opacity: 1; }
+.contact-channel__copy[data-copied="true"] svg { animation: contact-copy-confirm 160ms ease-out; }
+@keyframes contact-copy-confirm {
+  from { opacity: 0; transform: scale(.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+.contact-channel__copy:focus-visible,
+.contact-channel__link:focus-visible,
+.contact-channel__email-menu a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+.contact-channel__email { flex: 0 1 auto; min-width: 0; position: relative; }
+.contact-map__item--right .contact-channel__main { justify-content: flex-end; }
+.contact-map__item:has(details[open]) { z-index: 3; }
+.contact-channel__email-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 3;
+  width: 190px;
+  padding: 10px;
+  border: 1px solid #ffffff26;
+  border-radius: 6px;
+  background: #191919;
+  box-shadow: 0 12px 30px #0006;
+  text-align: left;
+}
+.contact-channel__email-menu span { display: block; padding: 4px 6px 8px; color: var(--ink-soft); font-size: 14px; }
+.contact-channel__email-menu a { display: block; padding: 8px 6px; font-size: 14px; }
+.contact-channel__email-menu a:hover { background: #ffffff0d; }
+
+.contact-channel__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.contact-channel__fallback {
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid var(--rule-soft);
+  background: #191919;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.contact-channel__error { font-size: 14px; line-height: 20px; }
+
+@media (min-width: 981px) {
+  .contact-page .contact-map__col { width: 24%; }
+}
+
+@media (max-width: 980px), (pointer: coarse) {
+  .contact-channel__copy { flex-basis: 44px; width: 44px; height: 44px; opacity: 1; }
+  .contact-channel__link { min-height: 44px; justify-content: center; }
+  .contact-channel__email-menu a { min-height: 44px; display: flex; align-items: center; }
+}
+
+@media (max-width: 980px) {
+  .contact-channel__link, .contact-channel__email { flex: 1; }
+  .contact-map__item--right .contact-channel__link em { align-self: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-channel__copy { transition: none; }
+  .contact-channel__copy[data-copied="true"] svg { animation: none; }
+}
+
+/* Reserve the button slot while hiding only its visual, so text never shifts. */
+@media (hover: hover) and (pointer: fine) and (min-width: 981px) {
+  .contact-channel__copy { opacity: 0; }
+  .contact-map__item:hover .contact-channel__copy,
+  .contact-map__item:focus-within .contact-channel__copy,
+  .contact-channel__copy[data-copied="true"] { opacity: 1; }
+}
+
+.contact-connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 0;
+}
+.contact-page .contact-map__emblem { z-index: 1; }
+.contact-page .contact-map__col { z-index: 2; }
+.contact-connections__strand {
+  --connection-energy: 0;
+  opacity: calc(.5 + var(--connection-energy) * .5);
+  transition: opacity 180ms ease;
+}
+.contact-connections__thread { stroke: #e1e6e7; stroke-width: 1; }
+.contact-connections__echo { stroke: #b5d0df; stroke-width: .55; opacity: .4; }
+.contact-connections__halo {
+  stroke: #c6eaff;
+  stroke-width: 5;
+  filter: blur(3px);
+  opacity: calc(.04 + var(--connection-energy) * .5);
+}
+.contact-connections__signal {
+  stroke: #f1fbff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 9 91;
+  opacity: calc(.12 + var(--connection-energy) * .88);
+}
+.contact-connections__tip {
+  fill: #e8f6ff;
+  opacity: calc(.25 + var(--connection-energy) * .75);
+}
+.contact-connections__strand[data-active="true"] .contact-connections__thread {
+  stroke: #f3fbff;
+}
+/* Keep the foreground copy affordance legible where a strand joins the text. */
+.contact-map__item:hover .contact-channel__copy,
+.contact-map__item:focus-within .contact-channel__copy { background: #141414; }
+
+@media (max-width: 980px) {
+  .contact-connections { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-connections__strand { transition: none; }
+}
