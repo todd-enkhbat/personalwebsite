@@ -1,3 +1,4 @@
+import "./reading.css";
 import { ReadingRoom } from "../components/ReadingRoom";
 import { LetterShell } from "../components/LetterShell";
 import { mindShelves, person, type ShelfBook } from "../data/content";
@@ -10,7 +11,7 @@ const featured: ShelfBook[] = [
   { id: "time-and-chance", title: "Time and Chance", author: "David Z. Albert", cover: "/paper-assets/books/time-and-chance-featured.jpg" }
 ];
 
-const archive: ShelfBook[] = Array.from(
+const columbia: ShelfBook[] = Array.from(
   { length: Math.max(...mindShelves.map((shelf) => shelf.books.length)) },
   (_, index) => mindShelves.flatMap((shelf) => shelf.books[index] ? [shelf.books[index]] : [])
 ).flat().filter((book) => !featured.some((current) => current.id === book.id));
@@ -23,7 +24,7 @@ const shelfLinks = [
 export default function FeedingTheMindPage() {
   return (
     <LetterShell headerMeta={`${person.emails.academic} | ${person.location}, NY`}>
-      <ReadingRoom featured={featured} archive={archive} email={person.emails.academic} links={shelfLinks} />
+      <ReadingRoom featured={featured} columbia={columbia} email={person.emails.academic} links={shelfLinks} />
     </LetterShell>
   );
 }

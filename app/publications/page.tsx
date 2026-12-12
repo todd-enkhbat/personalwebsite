@@ -1,239 +1,154 @@
 "use client";
 
+import { AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { LetterShell } from "../components/LetterShell";
 import { publications } from "../data/content";
-import imageSizes from "../data/portfolioImageSizes.json";
-import { resolvePublicationEmbed, type PublicationMediaEmbed } from "../lib/publicationEmbed";
+import { archiveUrl, contexts, dateline, entries, initialArchive, readArchive, years, type Archive } from "./archive";
+import { PublicationReader } from "./PublicationReader";
+import { PublicationSource } from "./PublicationSource";
+import "./publications.css";
 
-const sortedPublications = [...publications].sort((a, b) =>
-  Number(b.id === "unread-journal") - Number(a.id === "unread-journal") ||
-  b.date.localeCompare(a.date)
-);
-
-function PublicationMedia({
-  embed,
-  title
-}: {
-  embed: PublicationMediaEmbed;
-  title: string;
+function ArchiveControls({ archive, count, update }: {
+  archive: Archive;
+  count: number;
+  update: (values: Partial<Archive>) => void;
 }) {
-  const className = `pub-feature-media pub-feature-media--${embed.kind}`;
-
-  if (embed.kind === "youtube") {
-    return (
-      <div className={className}>
-        <iframe
-          src={embed.src}
-          title={title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-          loading="lazy"
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
+  return <>
+    <header className="publications-header">
+      <h1>Publications <i>&amp; lectures</i></h1>
+      <div className="press-arrange">
+        <span className="press-count" role="status">{count} {count === 1 ? "entry" : "entries"}</span>
+        <label>
+          <select aria-label="Filter by year" value={archive.year} onChange={event => update({ year: event.target.value })}>
+            <option value="">All years</option>
+            {years.map(year => <option key={year}>{year}</option>)}
+          </select>
+        </label>
+        <label>
+          <select aria-label="Sort by date" value={archive.oldest ? "oldest" : "newest"} onChange={event => update({ oldest: event.target.value === "oldest" })}>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </label>
       </div>
-    );
-  }
-
-  if (embed.kind === "instagram") {
-    return (
-      <div className={className}>
-        <iframe src={embed.src} title={`${title} on Instagram`} loading="lazy" referrerPolicy="no-referrer" />
+    </header>
+    <div className="press-navigation">
+      <div className="press-filters" role="group" aria-label="Filter by context">
+        {(Object.keys(contexts) as Archive["context"][]).map(context =>
+          <button key={context} type="button" aria-pressed={archive.context === context} onClick={() => update({ context })}>
+            {contexts[context]}
+          </button>
+        )}
       </div>
-    );
-  }
-
-  if (embed.kind === "facebook") {
-    return (
-      <div className={className}>
-        <iframe
-          src={embed.src}
-          title={`${title} on Facebook`}
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-          allowFullScreen
-        />
+      <div className="press-views" role="group" aria-label="Archive view">
+        <button type="button" title="Editorial view" aria-label="Editorial view" aria-pressed={!archive.list} onClick={() => update({ list: false })}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 3h9v9H1zM1 16h9M13 4h6M13 10h6M13 16h6" /></svg>
+          <span>Editorial</span>
+        </button>
+        <button type="button" title="List view" aria-label="List view" aria-pressed={archive.list} onClick={() => update({ list: true })}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 4h3m3 0h12M1 10h3m3 0h12M1 16h3m3 0h12" /></svg>
+          <span>List</span>
+        </button>
       </div>
-    );
-  }
-
-  return (
-    <div className={className}>
-      <iframe
-        src={embed.src}
-        title={`${title}: source website`}
-        loading="lazy"
-        referrerPolicy="strict-origin-when-cross-origin"
-      />
     </div>
-  );
+  </>;
 }
 
 export default function PublicationsPage() {
-  const [activeId, setActiveId] = useState(sortedPublications[0]?.id);
-  const [sourceIndex, setSourceIndex] = useState(0);
-  const active =
-    sortedPublications.find((item) => item.id === activeId) ?? sortedPublications[0];
-  const activeIndex = sortedPublications.findIndex((item) => item.id === active.id);
-  const yearRange = useMemo(() => {
-    const years = sortedPublications.map((item) => item.year).sort((a, b) => b.localeCompare(a));
-    const newest = years[0];
-    const oldest = years[years.length - 1];
-    return newest === oldest ? newest : `${oldest}-${newest}`;
+  const [archive, setArchive] = useState(initialArchive);
+  const [selected, setSelected] = useState("");
+  const visible = entries(archive);
+  const index = visible.findIndex(piece => piece.id === selected);
+
+  useEffect(() => {
+    function restore() {
+      const state = readArchive(new URLSearchParams(location.search));
+      const id = location.hash.slice(1);
+      const match = publications.find(piece => piece.id === id);
+      // Existing shared #links should open even if a pasted filter excludes them.
+      if (match && !entries(state).includes(match)) {
+        state.context = "all";
+        state.year = "";
+      }
+      setArchive(state);
+      setSelected(match?.id ?? "");
+    }
+    restore();
+    window.addEventListener("popstate", restore);
+    window.addEventListener("hashchange", restore);
+    return () => {
+      window.removeEventListener("popstate", restore);
+      window.removeEventListener("hashchange", restore);
+    };
   }, []);
 
-  const previewSource = active.websitePreviews?.[sourceIndex] ?? active.websitePreviews?.[0];
-  const embed = useMemo(() => previewSource
-    ? { kind: "site" as const, src: previewSource.href }
-    : resolvePublicationEmbed(active), [active, previewSource]);
-  const secondaryVideoEmbed =
-    active.websiteEmbed && active.videoEmbed ? active.videoEmbed : undefined;
+  function update(values: Partial<Archive>) {
+    const next = { ...archive, ...values };
+    history.replaceState(null, "", archiveUrl(next));
+    setArchive(next);
+  }
 
-  const plates = useMemo(() => {
-    const figures = active.figures ?? [];
-    if (embed) {
-      return figures;
+  function open(id: string) {
+    const url = archiveUrl(archive, id);
+    if (selected) history.replaceState({ fromArchive: history.state?.fromArchive }, "", url);
+    else history.pushState({ fromArchive: true }, "", url);
+    setSelected(id);
+  }
+
+  function close() {
+    if (history.state?.fromArchive) history.back();
+    else {
+      history.replaceState(null, "", archiveUrl(archive));
+      setSelected("");
     }
-    const lead = { image: active.image, kicker: "Plate", caption: active.title };
-    return [lead, ...figures.filter((figure) => figure.image !== active.image)];
-  }, [active, embed]);
+  }
 
-  return (
-    <LetterShell headerStamp={`publications / ${yearRange}`}>
-      <p className="kicker">Publications</p>
-      <h1 className="display pub-page-title">Writing, films, lectures, and conversations.</h1>
-      <p className="body-copy pub-page-deck">
-        Select a piece to read or watch.
-      </p>
-
-      <div className="pub-stage">
-        <aside className="pub-rail">
-          <div className="pub-rail-head">
-            <span>Select a piece</span>
-            <span>0{sortedPublications.length}</span>
-          </div>
-          <div className="pub-rail-list">
-            {sortedPublications.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={`pub-item${item.id === active.id ? " is-active" : ""}`}
-                aria-pressed={item.id === active.id}
-                onClick={() => { setActiveId(item.id); setSourceIndex(0); }}
-              >
-                <div className="pub-thumb">
-                  <Image quality={90} src={item.image} alt="" width={74} height={58} />
-                </div>
-                <div className="pub-item-copy">
-                  <p className="pub-item-title">{item.title}</p>
-                  <p className="pub-item-summary">{item.summary}</p>
-                  <p className="pub-item-meta">
-                    {item.month} {item.year} / {item.category}
-                  </p>
-                </div>
-              </button>
-            ))}
-          </div>
-          <p className="pub-rail-note">UNREAD featured first. Other pieces by date.</p>
-        </aside>
-
-        <section className="pub-feature">
-          <div className="pub-feature-head">
-            <span>{active.category} / {active.year}</span>
-            <span>
-              0{activeIndex + 1} / 0{sortedPublications.length}
-            </span>
-          </div>
-
-          <header className="pub-feature-lead">
-            <h2 className="pub-feature-title">{active.title}</h2>
-            <p className="pub-feature-meta">{active.meta}</p>
-            <div className="pub-feature-actions">
-              {active.href ? (
-                <a href={active.href} target="_blank" rel="noreferrer">{active.linkLabel ?? "OPEN SOURCE ↗"}</a>
-              ) : <span>{active.linkLabel ?? "OPEN SOURCE ↗"}</span>}
-              {active.reach ? <span>{active.reach}</span> : null}
-            </div>
-            <p className="pub-feature-intro">{active.intro}</p>
-          </header>
-
-          {embed?.kind === "site" ? (
-            <div className="pub-site-preview">
-              <div className="pub-source-bar">
-                {active.websitePreviews ? <div className="pub-source-switcher" role="group" aria-label="UNREAD websites">
-                  {active.websitePreviews.map((source, index) => (
-                    <button key={source.href} type="button" aria-pressed={index === sourceIndex}
-                      onClick={() => setSourceIndex(index)}>{source.label}</button>
-                  ))}
-                </div> : <span>Website preview</span>}
-                <a href={embed.src} target="_blank" rel="noreferrer">Open website ↗</a>
-              </div>
-              <PublicationMedia key={embed.src} embed={embed} title={previewSource?.label ?? active.title} />
-            </div>
-          ) : embed ? <PublicationMedia key={active.id} embed={embed} title={active.title} /> : null}
-          {secondaryVideoEmbed ? (
-            <PublicationMedia
-              embed={{ kind: "youtube", src: secondaryVideoEmbed }}
-              title={`${active.title}: featured episode`}
-            />
-          ) : null}
-
-          <div className={`pub-spread${embed ? " pub-spread--with-media" : ""}`}>
-            {plates.length > 0 ? (
-              <div className="pub-plates">
-                {plates.map((plate, index) => {
-                  const size = (imageSizes as Record<string, { width: number; height: number }>)[plate.image];
-                  return <figure key={`${plate.image}-${index}`} className={`pub-plate${plate.image.endsWith('/spot-stage.jpg') ? ' pub-plate--stage' : ''}`}>
-                    <a className="pub-plate-frame" href={plate.image} target="_blank" rel="noreferrer" aria-label={`Open full image: ${plate.caption || active.title}`}>
-                      <Image quality={90}
-                        src={plate.image}
-                        alt={plate.caption || active.title}
-                        width={size?.width ?? 480}
-                        height={size?.height ?? 360}
-                        sizes="(max-width: 760px) 85vw, 35vw"
-                      />
-                    </a>
-                    {plate.kicker || plate.caption ? (
-                      <figcaption className="pub-plate-cap">
-                        <span>{plate.kicker ?? `Plate 0${index + 1}`}</span>
-                        {plate.caption ? <span>{plate.caption}</span> : null}
-                      </figcaption>
-                    ) : null}
-                  </figure>;
-                })}
-              </div>
-            ) : null}
-
-            <div className="pub-feature-copy">
-              <p className="pub-feature-body">{active.body}</p>
-              <div className="pub-tags">
-                {active.tags.map((tag) => (
-                  <span key={tag} className="pub-tag">
-                    {tag}
+  return <LetterShell headerStamp="publications">
+    <main className="publications-page">
+      <ArchiveControls archive={archive} count={visible.length} update={update} />
+      {visible.length ? (
+        <ul className={archive.list ? "press-list" : "press-editorial"} aria-label="Publications and lectures">
+          {visible.map((piece, i) => {
+            // Short selections get a single feature or a pair of equal stories.
+            const feature = !archive.list && (i === 0 || visible.length === 2);
+            const row = archive.list || i >= 4;
+            return <li key={piece.id} className={feature ? "press-feature" : row ? "press-row" : "press-brief"}>
+              <article className="press-story" data-piece={piece.id}>
+                {!archive.list && <span className="press-preview">
+                  <Image src={piece.previewImage ?? piece.image} alt="" fill priority={feature}
+                    sizes={feature ? "(max-width: 850px) 90vw, (max-width: 1440px) 48vw, 660px" : "(max-width: 600px) 28vw, 200px"} />
+                </span>}
+                <h2>
+                  <a className="press-entry" href={`#${piece.id}`} aria-haspopup="dialog" onClick={event => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    open(piece.id);
+                  }}>{piece.title}</a>
+                </h2>
+                <p>{piece.summary}</p>
+                <div className="press-meta">
+                  <PublicationSource venue={piece.venue} />
+                  <span className="press-dateline">
+                    {piece.format}
+                    <time dateTime={piece.date}>{dateline(piece)}</time>
                   </span>
-                ))}
-              </div>
-
-              {active.relatedLinks && active.relatedLinks.length > 0 ? (
-                <div className="pub-related">
-                  <p className="kicker">Further reading</p>
-                  <ul className="pub-related-list">
-                    {active.relatedLinks.map((link) => (
-                      <li key={link.href}>
-                        <a href={link.href} target="_blank" rel="noreferrer">
-                          {link.label} ↗
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
-              ) : null}
-            </div>
-          </div>
-        </section>
-      </div>
-    </LetterShell>
-  );
+                {archive.list && <svg className="press-open" viewBox="0 0 22 22" aria-hidden="true"><path d="M1 11H20M13 4l7 7-7 7" /></svg>}
+              </article>
+            </li>;
+          })}
+        </ul>
+      ) : (
+        <div className="press-empty">
+          <p>{publications.length ? "No entries match these filters." : "Publications will appear here as they are added."}</p>
+          {publications.length > 0 && <button type="button" onClick={() => update({ context: "all", year: "" })}>Show all entries</button>}
+        </div>
+      )}
+      <AnimatePresence>
+        {index >= 0 && <PublicationReader pieces={visible} index={index} onChange={open} onClose={close} />}
+      </AnimatePresence>
+    </main>
+  </LetterShell>;
 }

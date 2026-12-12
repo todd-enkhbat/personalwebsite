@@ -37,50 +37,84 @@ export type PortfolioRow = {
   cards: PortfolioCard[];
 };
 
-export type PublicationFeatureLayout = "inset" | "letterbox" | "square";
+export const publicationContexts = {
+  lectures: "Lectures",
+  interviews: "Interviews",
+  press: "Press",
+  "film-audio": "Film & audio"
+} as const;
 
 export type PublicationRelatedLink = {
   label: string;
   href: string;
 };
 
+export type PublicationSite = {
+  href: string;
+  shortName: string;
+  logo?: string;
+  wordmark?: boolean;
+};
+
+// The host's website is separate from the specific recording or article.
+export const publicationSites = {
+  "Orchlon International School": {
+    href: "https://orchlon.edu.mn/", shortName: "Orchlon", logo: "/paper-assets/orgs/orchlon.png"
+  },
+  "NOVA X SPACE": {
+    href: "https://www.novax.space/", shortName: "NOVA X", logo: "/paper-assets/orgs/nova-x.png"
+  },
+  "UNREAD Today": {
+    href: "https://unread.today/", shortName: "UNREAD", logo: "/paper-assets/orgs/unread.png"
+  },
+  "Deeptech Decoded": {
+    href: "https://deeptech-decoded.com/", shortName: "Deeptech Decoded", logo: "/paper-assets/orgs/deeptech-decoded.png"
+  },
+  "Johnathan Bi": { href: "https://www.johnathanbi.com/", shortName: "Johnathan Bi" },
+  "Columbia Entrepreneurship": {
+    href: "https://entrepreneurship.columbia.edu/", shortName: "Columbia", logo: "/paper-assets/orgs/columbia-crown.svg"
+  },
+  "HUR Education": {
+    href: "https://thehur.com/", shortName: "HUR", logo: "/paper-assets/orgs/hur-compact.png", wordmark: true
+  },
+  "MICC Capital": {
+    href: "https://en.micc.mn/", shortName: "MICC", logo: "/paper-assets/micc-logo.png", wordmark: true
+  },
+  "CNN World": {
+    href: "https://edition.cnn.com/world", shortName: "CNN", logo: "/paper-assets/orgs/cnn.ico"
+  },
+  "MARS-V": { href: "/work/mars-v", shortName: "MARS-V" }
+} satisfies Record<string, PublicationSite>;
+
 export type PublicationFigure = {
   image: string;
   caption: string;
-  kicker?: string;
 };
 
 export type PublicationPiece = {
   id: string;
   title: string;
-  titleLines?: string[];
+  /** ISO date when known, otherwise the year and a separate season. */
   date: string;
-  /** Display month for the rail, e.g. "MAY". */
-  month: string;
-  year: string;
-  category: string;
-  meta: string;
-  /** Short left-rail line under the title. */
+  season?: "Summer";
+  context: keyof typeof publicationContexts;
+  format: string;
+  venue: keyof typeof publicationSites;
   summary: string;
-  /** Two-three sentence lead for the feature panel. */
   intro: string;
-  /** Longer grounding paragraph for readers who want more context. */
-  body: string;
-  tags: string[];
+  body: string | (string | PublicationRelatedLink)[];
+  note?: string;
   image: string;
+  previewImage?: string;
+  imageCaption?: string;
+  recordingTitle?: string;
   href?: string;
   linkLabel?: string;
-  reach?: string;
-  /** Optional in-panel video embed URL (YouTube, etc.). */
+  audience?: { value: string; label: string }[];
   videoEmbed?: string;
-  /** Optional full-width site preview (article, program site, etc.). */
   websiteEmbed?: string;
-  /** Named source websites shown one at a time in the compact preview. */
-  websitePreviews?: PublicationRelatedLink[];
   relatedLinks?: PublicationRelatedLink[];
   figures?: PublicationFigure[];
-  /** Featured spotlight orientation; varies so soft images are never forced full-bleed. */
-  featureLayout?: PublicationFeatureLayout;
 };
 
 export type MindColumn = {
@@ -208,14 +242,14 @@ export const work: WorkItem[] = [
     achievements: [
       "Shipped full-stack MVP: FastAPI, Next.js, Python SDK, PostGIS; real SGP4/Skyfield contact windows",
       "Columbia 30-page policy, research, and technology review set the capability boundary before product claims",
-      "Secured $25,000 in grant funding; live planning + provenance; provider execution labeled until integrated"
+      "Source-backed infrastructure comparisons and calculated orbital contact windows"
     ],
     tags: [
       "Founder · solo",
       "Space infrastructure",
       "SGP4 · provenance",
       "FastAPI · Next.js · SDK",
-      "$25k grant"
+      "API + Python SDK"
     ],
     href: "/nomos",
     externalHref: "https://nomosorbital.com"
@@ -487,17 +521,17 @@ export const work: WorkItem[] = [
     place: "Ulaanbaatar, Mongolia",
     dates: "April 2024 - November 2025",
     featured: true,
-    blurb: "COO & Founder: $46k funding, 120+ colleges, student research hub",
+    blurb: "COO & Founder: 22 educators and staff, 120+ colleges, student research hub",
     summary:
       "Founded and scaled an education and research startup building a global student community across 120+ colleges, mentorship, funding access, and peer collaboration.",
     achievements: [
-      "Secured $46,000 in funding; built a team of 22 educators and staff",
+      "Built a team of 22 educators and staff for student programs and mentorship",
       "Networked 120+ colleges; lectured 1,100 students with nationwide reach",
       "Funded student-led research and hosted speakers for real-world projects"
     ],
-    tags: ["EdTech", "Founder", "$46k"],
+    tags: ["EdTech", "Founder", "Mentorship"],
     href: "/work/hur",
-    externalHref: "https://all-hur.com"
+    externalHref: "https://thehur.com"
   },
   {
     id: "trend-mart",
@@ -531,7 +565,7 @@ export const portfolioRows: PortfolioRow[] = [
         role: "Founder · product & engineering",
         label: "Nomos",
         description:
-          "Founder of Nomos Orbital, a space infrastructure company spanning satellite, ground & cloud. $25k grant. FastAPI · Next.js · SGP4.",
+          "Founder of Nomos Orbital, a space infrastructure company spanning satellite, ground & cloud. FastAPI · Next.js · SGP4.",
         image: "/paper-assets/nomos-card-hero.png",
         href: "/nomos"
       },
@@ -641,7 +675,7 @@ export const portfolioRows: PortfolioRow[] = [
         role: "Founder & COO",
         label: "HUR.",
         description:
-          "Secured $46k funding; built a team of 22; networked 120+ colleges for student research, mentorship, and real-world projects.",
+          "Built a team of 22 and a network across 120+ colleges for student research, mentorship, and real-world projects.",
         image: "/paper-assets/hur-hero.jpg",
         href: "/work/hur"
       }
@@ -793,162 +827,188 @@ export const nomos = {
 
 export const publications: PublicationPiece[] = [
   {
+    id: "orchlon",
+    title: "Space and the art of wonder",
+    date: "2026",
+    season: "Summer",
+    context: "lectures",
+    format: "School lecture",
+    venue: "Orchlon International School",
+    summary: "A conversation at Orchlon International School about the space industry and the philosophy of wonder.",
+    intro: "How does looking up at the night sky turn into a life spent working on spacecraft?",
+    body: "At Orchlon International School in Mongolia, I spoke to several classes about the space industry. The engineering question was how to build something that works in orbit. The philosophical one was why a distant point of light makes us want to go there at all.",
+    note: "We talked about wonder as the beginning of an investigation. I also gave away books for the students to take home over the summer.",
+    image: "/paper-assets/starry-tours-cosmos.jpg",
+    imageCaption: "Under the Milky Way, from the Starry Tours archive."
+  },
+  {
     id: "nova-x-columbia",
-    title: "NOVA X Tour #2: Columbia Campus",
-    titleLines: ["NOVA X Tour #2:", "Columbia Campus"],
+    title: "A walk through Columbia",
     date: "2026-05-23",
-    month: "MAY",
-    year: "2026",
-    category: "YOUTUBE",
-    meta: "May 2026 school tour and interview.\nNOVA X SPACE · Columbia University.",
-    summary: "A Mongolian-language Columbia campus tour and interview about US university applications.",
-    intro:
-      "NOVA X SPACE interviewed me at Columbia University for a Mongolian-language campus tour. We discuss student life, application essays, and recommendations.",
-    body:
-      "I describe my own application experience and show campus spaces used in daily student life. The video is intended for Mongolian students and families considering US universities.",
-    tags: ["YOUTUBE", "INTERVIEW"],
+    context: "interviews",
+    format: "Video interview",
+    venue: "NOVA X SPACE",
+    summary: "Campus life and the American college application process, in Mongolian.",
+    intro: "A campus tour gives students a way to picture the ordinary days that come after an acceptance letter.",
+    body: "For the second episode of NOVA X Tour, I walked through the places I use every day at Columbia University. Along the way, I talked about my own application, from deciding what to write in an essay to asking for recommendations.",
+    note: "We recorded the interview in Mongolian for students and families weighing a decision to study in the United States.",
     image: "/paper-assets/pub-nova-columbia.png",
+    recordingTitle: "NOVA X Tour #2 · Columbia Campus",
     href: "https://youtu.be/_CKEw4vLGpM",
     videoEmbed: "https://www.youtube.com/embed/_CKEw4vLGpM",
-    linkLabel: "WATCH ON YOUTUBE ↗",
-    reach: "~5K VIEWS",
-    featureLayout: "letterbox"
+    linkLabel: "Watch on YouTube",
+    audience: [{ value: "~5,000", label: "YouTube views" }]
   },
   {
     id: "unread-journal",
     title: "UNREAD Journal",
     date: "2026-03-17",
-    month: "MARCH",
-    year: "2026",
-    category: "PRESS",
-    meta: "March 2026 profile.\nUNREAD Today · national print and digital.",
-    summary: "UNREAD’s profile of my Columbia physics studies and spacecraft engineering work on T-REX.",
-    intro:
-      "UNREAD Today’s Journal profile follows my day in New York as a Columbia physics student and T-REX team member. It introduces the proposed radio-telescope mission to study Sagittarius A*, the black hole at the center of the Milky Way.",
-    body:
-      "The profile appeared in print and online. The printed edition circulated 10,000 copies nationwide; the feature connects my studies in New York with the spacecraft engineering work described in the portfolio.",
-    tags: ["PRESS", "JOURNAL"],
+    context: "press",
+    format: "Journal profile",
+    venue: "UNREAD Today",
+    summary: "A day in New York, from physics at Columbia to a proposal for a radio telescope in space.",
+    intro: "UNREAD asked me to walk readers through an ordinary day in New York, hour by hour.",
+    body: "The profile follows my physics studies at Columbia and my work on T-REX, a proposed radio telescope in space. Its target is Sagittarius A*, the black hole at the center of our galaxy.",
+    note: "The day appears as a timeline online and as a newspaper spread in the print edition distributed across Mongolia.",
     image: "/paper-assets/pub-unread-source.png",
-    href: "https://unread.today/",
-    websiteEmbed: "https://unread.today/",
-    websitePreviews: [
-      { label: "Unread Today", href: "https://unread.today/" },
-      { label: "Unread Newspaper", href: "https://newspaper.mn/" }
-    ],
-    linkLabel: "READ ON UNREAD ↗",
-    reach: "10K PRINT · ~100K VIEWS",
+    previewImage: "/paper-assets/pub-unread-print.png",
+    imageCaption: "UNREAD Today’s online edition of the profile.",
+    href: "https://unread.today/c/journal-tsogt",
+    relatedLinks: [{ label: "UNREAD Newspaper", href: "https://newspaper.mn/" }, { label: "The T-REX project", href: "/work/trex" }],
+    linkLabel: "Read full interview",
+    audience: [{ value: "10,000", label: "Print copies" }, { value: "~100,000", label: "Views" }],
     figures: [
       {
         image: "/paper-assets/pub-unread-print.png",
-        kicker: "Figure · Printed edition",
-        caption: "Ran in newsprint: 10,000 copies nationwide."
+        caption: "The profile in UNREAD’s print edition."
       }
-    ],
-    featureLayout: "letterbox"
+    ]
   },
   {
     id: "deeptech-decoded",
     title: "Deeptech Decoded",
-    titleLines: ["Deeptech", "Decoded"],
     date: "2026-01-01",
-    month: "JANUARY",
-    year: "2026",
-    category: "PODCAST",
-    meta: "Founding member · ongoing series.\nInterviews with founders and researchers.",
-    summary: "A podcast, newsletter, and video series interviewing founders, researchers, and technical operators.",
-    intro:
-      "I am a founding member of Deeptech Decoded, a podcast and publication covering quantum technology, orbital infrastructure, AI, and product development. We interview founders, researchers, and operators about their work.",
-    body:
-      "Episodes are published as long-form conversations, videos, and newsletter articles. They cover technical decisions, research, and the practical problems teams encounter while developing a product.",
-    tags: ["PODCAST", "NEWSLETTER", "FOUNDING"],
+    context: "film-audio",
+    format: "Podcast series",
+    venue: "Deeptech Decoded",
+    summary: "A podcast and newsletter with founders and researchers working in quantum technology, AI, and space.",
+    intro: "What has to happen between a promising research result and a product someone can use?",
+    body: "I’m a founding member of Deeptech Decoded. We ask founders, researchers, and operators to walk us through the technical decisions behind their work, from quantum technology to infrastructure in orbit.",
+    note: "The series pairs recorded conversations with a newsletter, so readers can follow a topic across episodes.",
     image: "/paper-assets/pub-deeptech-decoded.png",
-    href: "https://deeptech-decoded.com/",
-    websiteEmbed: "https://deeptech-decoded.com/",
+    recordingTitle: "Deeptech Decoded · Featured episode",
     videoEmbed: "https://www.youtube.com/embed/QA14lpyDOuE",
-    linkLabel: "VISIT DEEPTECH DECODED ↗",
     relatedLinks: [
       {
-        label: "Latest episode on YouTube",
+        label: "Watch the featured episode",
+        href: "https://www.youtube.com/watch?v=QA14lpyDOuE"
+      },
+      {
+        label: "Episodes on YouTube",
         href: "https://www.youtube.com/@deeptechdecodedai/videos"
       },
       {
         label: "Episodes & newsletter",
         href: "https://deeptech-decoded.com/episodes"
       }
-    ],
-    featureLayout: "letterbox"
+    ]
   },
   {
     id: "johnathan-bi",
-    title: "Johnathan Bi: Machiavelli Lecture",
-    titleLines: ["Johnathan Bi:", "Machiavelli Lecture"],
+    title: "Machiavelli’s two republics",
     date: "2025-10-01",
-    month: "OCTOBER",
-    year: "2025",
-    category: "PHILOSOPHY",
-    meta: "October 2025 lecture dialogue.\nPolitical philosophy and the history of ideas.",
-    summary: "A recorded discussion of Machiavelli, Spartan institutions, and Roman expansion.",
-    intro:
-      "In this lecture dialogue with Johnathan Bi, we discuss Machiavelli’s political thought through Spartan institutional stability and Roman expansion. The recording examines how conflict and growth affect a republic.",
-    body:
-      "The discussion compares political institutions that preserve existing arrangements with those that accommodate expansion. It considers Machiavelli’s argument about the role of conflict in maintaining a republic.",
-    tags: ["PHILOSOPHY", "LECTURE"],
+    context: "lectures",
+    format: "Lecture dialogue",
+    venue: "Johnathan Bi",
+    summary: "A dialogue with Johnathan Bi on Sparta, Rome, and the place of conflict in a republic.",
+    intro: "What makes a republic last? For Machiavelli, the answer depends in part on whether it plans to expand.",
+    body: "In this exchange with Johnathan Bi, we compared the stability of Sparta’s institutions with the demands of Roman expansion. Rome poses a puzzle. Could conflict among its citizens help keep the republic alive?",
+    note: "The recording opens at 30:37, where our exchange begins.",
     image: "/paper-assets/pub-1.png",
+    recordingTitle: "Johnathan Bi · Machiavelli lecture",
     href: "https://www.youtube.com/watch?v=zXUvEN-LI_M&t=1837s",
     videoEmbed: "https://www.youtube.com/embed/zXUvEN-LI_M?start=1837&rel=0",
-    linkLabel: "WATCH ON YOUTUBE ↗",
-    featureLayout: "letterbox"
+    linkLabel: "Watch on YouTube"
   },
   {
     id: "coolppl",
-    title: "Coolppldoingcoolthings",
+    title: "Space projects at Columbia",
     date: "2025-08-01",
-    month: "AUGUST",
-    year: "2025",
-    category: "INTERVIEWS",
-    meta: "August 2025 interview series.\nColumbia Entrepreneurship media.",
-    summary: "A Columbia Entrepreneurship interview about my projects and plans in space technology.",
-    intro:
-      "Columbia Entrepreneurship interviewed me for Coolppldoingcoolthings, its video series about people developing new projects. My segment discusses my work and plans in space technology.",
-    body:
-      "The interview was edited for Instagram and published as part of the series. It introduces the projects I was working on and the next steps I described during filming.",
-    tags: ["INTERVIEWS", "ENTREPRENEURSHIP"],
+    context: "interviews",
+    format: "Short interview",
+    venue: "Columbia Entrepreneurship",
+    summary: "A short conversation for Columbia Entrepreneurship’s Coolppldoingcoolthings series.",
+    intro: "Columbia Entrepreneurship asked what I was working on in space technology and where I hoped to take it.",
+    body: "The interview appeared on Instagram as part of Coolppldoingcoolthings, a series about people developing new projects at Columbia. It’s a snapshot of what I wanted to try next that summer.",
     image: "/paper-assets/pub-2.png",
+    recordingTitle: "Coolppldoingcoolthings · Columbia Entrepreneurship",
     href: "https://www.instagram.com/reel/DWfFiXGChkw",
-    linkLabel: "VIEW ON INSTAGRAM ↗",
-    reach: "~20K TOTAL VIEWS",
-    featureLayout: "letterbox"
+    linkLabel: "Watch on Instagram",
+    audience: [{ value: "~20,000", label: "Total views" }]
+  },
+  {
+    id: "hur-education",
+    title: "Fifty books and a day of science",
+    date: "2025",
+    season: "Summer",
+    context: "lectures",
+    format: "Community event",
+    venue: "HUR Education",
+    summary: "HUR Education, Gobi Scholars, and Science Café Ulaanbaatar brought talks and experiments together.",
+    intro: "At HUR Education’s summer philanthropy event, I gave a talk and handed out 50 books.",
+    body: [
+      "We partnered with ",
+      { label: "Gobi Scholars", href: "https://www.gobischolars.com/" },
+      " and ",
+      { label: "Science Café Ulaanbaatar", href: "https://www.instagram.com/sciencecafeub/" },
+      " for a day of speeches, consultations, and hands-on science experiments."
+    ],
+    note: "For a student with a question about their own education, the most useful part of a public talk might be the conversation that follows. The consultations made time for those questions.",
+    image: "/paper-assets/reading-collage/sunlit-study.jpg",
+    imageCaption: "A sunlit study room. Illustrative photograph.",
+    relatedLinks: [{ label: "HUR Education in the portfolio", href: "/work/hur" }]
+  },
+  {
+    id: "micc",
+    title: "The history of work, from Earth to orbit",
+    date: "2025",
+    season: "Summer",
+    context: "lectures",
+    format: "Talk",
+    venue: "MICC Capital",
+    summary: "A talk at MICC on finance, accelerationism, and the future of work in space.",
+    intro: "What kinds of work would a space economy create, and who would finance them?",
+    body: "During my summer at MICC, I gave a talk about the history of work. I drew on Yuval Noah Harari’s writing to trace how changes in technology have shaped the way people organize labor.",
+    note: "At an investment bank, accelerationism raised a question of timing. A space company might spend years building infrastructure before it earns its first dollar. If we want technology to advance faster, who will invest in that interval?",
+    image: "/paper-assets/micc-hero.jpg",
+    imageCaption: "Looking up through the financial district. Illustrative photograph.",
+    relatedLinks: [{ label: "My summer at MICC", href: "/work/micc" }]
   },
   {
     id: "ondo-space",
     title: "ONDO Space on CNN",
-    titleLines: ["ONDO Space", "on CNN"],
     date: "2025-02-03",
-    month: "FEBRUARY",
-    year: "2025",
-    category: "CNN",
-    meta: "February 2025 · CNN World.\nMongolia’s first commercial space startup.",
-    summary: "CNN coverage of ONDO Space, Mongolia’s commercial satellite company.",
-    intro:
-      "CNN covered ONDO Space and its commercial satellite work in Mongolia. The feature introduces the company’s CubeSats and the team behind them.",
-    body:
-      "The photographs show ONDO’s satellite hardware and cleanroom integration. My work at ONDO involved product strategy, telecom planning, and investor materials; the company’s satellites provide context for that placement.",
-    tags: ["CNN", "SPACE", "MONGOLIA"],
+    context: "press",
+    format: "TV feature",
+    venue: "CNN World",
+    summary: "Inside Mongolia’s commercial satellite industry and the team behind ONDO’s CubeSats.",
+    intro: "CNN World profiled the team behind Mongolia’s first commercial space startup.",
+    body: "The feature introduces ONDO Space through its CubeSats. The photographs here show the hardware up close, from the satellite chassis to the cleanroom where the team prepared for launch.",
+    note: "My internship at ONDO covered product strategy, telecom planning, and investor materials. The launch footage here complements CNN’s reporting on the company.",
     image: "/paper-assets/pub-ondo-flag.jpg",
+    recordingTitle: "ONDO satellite launch footage",
     href: "https://edition.cnn.com/2025/02/03/world/video/mongolia-ondo-space-satellite-spc-hnk",
-    linkLabel: "WATCH ON CNN ↗",
+    linkLabel: "Watch the CNN feature",
     // CNN’s player is not iframe-embeddable; launch footage plays on-page, CNN is the headline link.
     videoEmbed: "https://www.youtube.com/embed/XYtd6zP3DHQ",
     figures: [
       {
         image: "/paper-assets/pub-ondo-cleanroom.jpg",
-        kicker: "Figure · Cleanroom",
         caption:
           "Cleanroom integration ahead of a Transporter rideshare. ONDO CubeSats on the bench with Exolaunch and Spire."
       },
       {
         image: "/paper-assets/pub-ondo-satellite.jpg",
-        kicker: "Figure · Flight hardware",
         caption:
           "ONDO CubeSat chassis, the commercial hardware behind Mongolia’s first private satellites."
       }
@@ -966,27 +1026,25 @@ export const publications: PublicationPiece[] = [
         label: "ONDO satellite launch footage",
         href: "https://youtu.be/XYtd6zP3DHQ?si=X_RpIeefF3VtgNfz"
       }
-    ],
-    featureLayout: "letterbox"
+    ]
   },
   {
     id: "mars-v-spot",
     title: "MARS V SPOT",
     date: "2024-06-01",
-    month: "JUNE",
-    year: "2024",
-    category: "LECTURE",
-    meta: "June 2024 public lecture.\nGovernment of Mongolia collaboration.",
-    summary: "A public Mars-research lecture for more than 1,000 attendees, followed by national television coverage.",
-    intro:
-      "At MARS V SPOT, I presented Mars analog research to more than 1,000 attendees in collaboration with the Government of Mongolia. Mongolian National Television subsequently carried the lecture.",
-    body:
-      "The lecture explains why Earth-based analog programs are used to prepare for Mars missions and introduces the MARS-V effort. It was aimed at a general audience rather than aerospace specialists.",
-    tags: ["LECTURE", "MARS"],
+    context: "lectures",
+    format: "Public lecture",
+    venue: "MARS-V",
+    summary: "A public lecture in Mongolia on what an expedition on Earth can teach us about Mars.",
+    intro: "How do you prepare for a journey to Mars while the entire crew is still on Earth?",
+    body: "At MARS V SPOT, I introduced the idea of a Mars analog, a place on Earth where a crew can rehearse parts of a mission. The lecture explored how the MARS-V program in Mongolia approaches that work.",
+    note: "The event was held in collaboration with the Government of Mongolia. More than 1,000 people attended, and Mongolian National Television later broadcast the lecture.",
     image: "/paper-assets/mars-v/spot-poster.jpg",
-    href: "https://www.mars-v.com",
-    linkLabel: "VISIT MARS-V ↗",
-    reach: "1,000+ ATTENDEES",
+    previewImage: "/paper-assets/mars-v/spot-stage.jpg",
+    imageCaption: "MARS V SPOT · Original event poster",
+    href: "https://www.marssociety.org/news/2023/08/04/update-about-mongolas-partnership-with-the-mars-society-its-growing-involvement-in-space/",
+    linkLabel: "MARS-V at the Mars Society",
+    audience: [{ value: "1,000+", label: "Attendees" }],
     relatedLinks: [
       {
         label: "MARSA × Mars Society convention talk (2020)",
@@ -994,35 +1052,30 @@ export const publications: PublicationPiece[] = [
       }
     ],
     figures: [
-      { image: "/paper-assets/mars-v/spot-stage.jpg", kicker: "Event stage", caption: "Illuminated MARS-V lettering on the event stage." },
-      { image: "/paper-assets/mars-v/spot-poster.jpg", kicker: "MARS-V SPOT 2024", caption: "Event poster for MARS-V SPOT 2024." },
-      { image: "/paper-assets/mars-v/science-fiction-program.jpg", kicker: "Public program", caption: "Science-fiction screening and discussion program posters." }
-    ],
-    featureLayout: "inset"
+      { image: "/paper-assets/mars-v/spot-stage.jpg", caption: "Illuminated MARS-V lettering on the event stage." },
+      { image: "/paper-assets/mars-v/science-fiction-program.jpg", caption: "Science-fiction screening and discussion program posters." }
+    ]
   },
   {
     id: "mars-is-not-far",
     title: "Mars is not far II",
-    titleLines: ["Mars is", "not far II"],
     date: "2024-04-01",
-    month: "APRIL",
-    year: "2024",
-    category: "DOCUMENTARY",
-    meta: "April 2024 documentary.\nNational broadcast on 13 TV outlets.",
-    summary: "A documentary about the MARS-V analog program, broadcast on thirteen national television outlets.",
-    intro:
-      "Mars is not far II documents the MARS-V analog program in Mongolia. It follows the people, field setting, and preparation involved in the program.",
-    body:
-      "The documentary was broadcast on thirteen national television outlets. It introduces the purpose of analog missions and Mongolia’s role in the MARS-V program to a general audience.",
-    tags: ["DOCUMENTARY", "MONGOLIA"],
+    context: "film-audio",
+    format: "Documentary",
+    venue: "MARS-V",
+    summary: "A documentary following the people and fieldwork behind Mongolia’s Mars analog program.",
+    intro: "Mars is not far II follows the preparations for a simulated Mars mission in Mongolia.",
+    body: "The film introduces the people behind MARS-V and the terrain they use to study life on a mission. Thirteen national television outlets carried the documentary across Mongolia.",
+    note: "The broadcast poster lists the participating stations. The production photograph shows how the team set up the interview room.",
     image: "/paper-assets/mars-v/documentary-poster.jpg",
+    previewImage: "/paper-assets/mars-v/documentary-lighting.jpg",
+    imageCaption: "Mars is not far II · Broadcast poster",
     href: "/paper-assets/mars-v/documentary-poster.jpg",
-    linkLabel: "VIEW BROADCAST POSTER ↗",
+    linkLabel: "View the broadcast poster",
+    audience: [{ value: "13", label: "TV outlets" }],
     figures: [
-      { image: "/paper-assets/mars-v/documentary-lighting.jpg", kicker: "Behind the scenes", caption: "Lighting setup in the MARS-V interview room, with the project flag and helmet." },
-      { image: "/paper-assets/mars-v/documentary-poster.jpg", kicker: "Broadcast poster", caption: "Mars is not far II promotional poster, with broadcaster and partner credits." }
-    ],
-    featureLayout: "inset"
+      { image: "/paper-assets/mars-v/documentary-lighting.jpg", caption: "Lighting setup in the MARS-V interview room, with the project flag and helmet." }
+    ]
   }
 ];
 

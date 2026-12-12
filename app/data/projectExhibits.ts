@@ -20,13 +20,26 @@ export const projectExhibits: Record<string, ProjectExhibit> = {
     context: 'Space radio astronomy', description: 'An orbiting radio telescope proposal to resolve the changing structure around a black hole.',
     hero: 'trex-sgr-a.jpg', heroAlt: 'EHT observation of Sagittarius A*, the T-REX science target. Credit: EHT Collaboration. This image was not produced by T-REX.', heroCredit: 'EHT Collaboration',
     artifact: 'satellite', artifactNote: 'Illustrative T-REX spacecraft reconstruction; not flight CAD.',
-    marks: [{name: 'Brown University', src: '/paper-assets/orgs/brown-shield.svg', relationship: 'Collaborating institution, listed by T-REX'}, {name: 'MIT Lincoln Laboratory', src: '/paper-assets/orgs/mit-red.svg', relationship: 'Collaboration context documented in the supplied T-REX archive'}],
-    sources: [source('Sagittarius A*: EHT Collaboration / ESO', 'https://www.eso.org/public/images/eso2208-eht-mwh/', 'Cover: EHT Collaboration, CC BY 4.0. Cropped for display. An existing observation of the target, not T-REX mission data.'), source('T-REX mission and team', 'https://www.t-rexsat.org/', 'Student-developed NASA Pioneers proposal; 86 GHz, 87 kg mission concept and collaborating institutions.')], researchNote: supplied
+    marks: [
+      {name: 'Brown University', src: '/paper-assets/orgs/brown-shield.svg', relationship: 'Mission lead institution; Brendan Keith is the institutional PI'},
+      {name: 'MIT Lincoln Laboratory', src: '/paper-assets/orgs/trex-mit-lincoln.png', relationship: 'Optical-downlink correspondence described in the January 2026 proposal'},
+      {name: 'Columbia University', src: '/paper-assets/orgs/columbia-crown.svg', relationship: 'Institution of proposal co-author Sebastian Abreu'},
+      {name: 'Princeton University', src: '/paper-assets/orgs/princeton-shield.png', relationship: 'Astrophysical Sciences; institution of proposal co-author Jeremy Goodman'},
+      {name: 'Utah State University', src: '/paper-assets/orgs/utah-state-icon.svg', relationship: 'Institution of proposal co-author and adjunct faculty member Lucas Anderson'}
+    ],
+    sources: [
+      source('T-REX technical proposal, January 2026', 'https://cdn.b12.io/client_media/PDpwHsnx/e3533923-ed03-11f0-b7d6-0242ac110002-T_REX_Proposal_Jan2026_2.pdf', 'Names co-authors at Brown, Columbia, Utah State, and Princeton; identifies Brendan Keith as institutional PI; describes MIT Lincoln Laboratory correspondence about a potential TBIRD-derived downlink.'),
+      source('T-REX mission and team', 'https://www.t-rexsat.org/', 'Student-developed NASA Pioneers proposal, mission studies, and public team biographies.'),
+      source('Princeton: Jeremy Goodman', 'https://web.astro.princeton.edu/people/jeremy-goodman', 'Professor of Astrophysical Sciences at Princeton and co-author of the T-REX proposal.'),
+      source('T-REX: Lucas Anderson', 'https://www.t-rexsat.org/lucas-anderson', 'Mechanical engineer at Orion Space Solutions and adjunct faculty at Utah State University.'),
+      source('Brown: Brendan Keith', 'https://appliedmath.brown.edu/people/faculty', 'Brendan Keith is a Brown Applied Mathematics faculty member.'),
+      source('Sagittarius A*: EHT Collaboration / ESO', 'https://www.eso.org/public/images/eso2208-eht-mwh/', 'Cover: EHT Collaboration, CC BY 4.0. Cropped for display. An existing observation of the target, not T-REX mission data.')
+    ], researchNote: supplied
   },
   ares: {
     context: 'Columbia · NASA RASC-AL', description: 'An autonomous Mars habitat study linking local resources, robotic construction, and crew survival.',
     hero: 'ares-outside.jpg', heroAlt: 'Original ARES architectural study of the Martian enclosure', artifact: 'habitat', artifactNote: 'Reconstruction of the team’s habitat drawings, with an illustrative enclosure and interior.',
-    marks: [csi], sources: [source('Columbia Space Initiative', 'https://columbiaspace.org/about/', 'University team and mission-design program.'), source('ARES team account', 'https://www.linkedin.com/in/joeramon-tijerina', 'Team member describes the 2025 ARES submission and bistable auxetic dome.')],
+    marks: [{name: 'NASA RASC-AL', src: '/paper-assets/orgs/nasa-insignia.png', relationship: 'NASA-sponsored student design competition'}, csi], sources: [source('Columbia Space Initiative: RASC-AL', 'https://columbiaspace.org/missions/rascal/', 'Columbia student team participating in the NASA-sponsored RASC-AL design competition.'), source('Columbia Space Initiative', 'https://columbiaspace.org/about/', 'University team and mission-design program.'), source('ARES team account', 'https://www.linkedin.com/in/joeramon-tijerina', 'Team member describes the 2025 ARES submission and bistable auxetic dome.')],
     researchNote: 'The public team account describes a 2040 precursor mission; the supplied study uses a 2037 design horizon. These are distinct design references, not a verified deployment date.'
   },
   halo: {
@@ -73,7 +86,7 @@ export const projectExhibits: Record<string, ProjectExhibit> = {
   hur: {
     context: 'Education & research mentorship', description: 'A student network connecting mentorship, research opportunities, lectures, and funding.',
     hero: 'hur-hero.jpg', heroAlt: 'Original HUR education and mentorship program artwork', artifact: 'learning', artifactNote: 'Illustrative open research notebook. No AI product capability is implied.',
-    marks: [{name: 'HUR. Education', relationship: 'Founded organization', src: '/paper-assets/orgs/hur-compact.png'}], sources: [source('HUR Education', 'https://all-hur.com/', 'Public education site and organization identity; limited indexable program detail.')], researchNote: supplied
+    marks: [{name: 'HUR. Education', relationship: 'Founded organization', src: '/paper-assets/orgs/hur-compact.png'}], sources: [source('HUR Education', 'https://thehur.com/', 'Current public education website and organization identity.'), source('The HUR Platform', 'https://thehur.com/thehurplatform', 'Public demonstrations of essay tools, application tracking, deadlines, tests, and financial-aid preparation; screens use example data.')], researchNote: supplied
   },
   'balloon-summit': {
     context: 'Japan–Mongolia · Science outreach', contextDetail: 'The original 2024 program names MARSA as general organizer and Wakayama University among the co-organizers. Kagawa College’s annual report documents a summit presentation at the Mongolian University of Science and Technology. The program schedules a March 22 launch and March 23 symposium; the supplied archive originally listed March 21–22.', description: 'A public balloon launch and scientific conference connecting researchers and universities in Ulaanbaatar.',

@@ -1,50 +1,130 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { projectOrder, projectStories } from "../data/projectStories";
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "framer-motion";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { projectOrder, projectStories, type ProjectStory } from "../data/projectStories";
 import { ProjectDossier } from "./ProjectDossier";
 import { PortfolioCard } from "./PortfolioCard";
 
-type Filter = "All work" | "Space" | "Business" | "Science" | "Culture";
+type Filter = "All work" | ProjectStory["category"];
 const filters: Filter[] = ["All work", "Space", "Business", "Science", "Culture"];
+
+function ProjectDialog({ id, order, onClose, onChange }: {
+  id: string;
+  order: string[];
+  onClose: () => void;
+  onChange: (id: string) => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const present = useIsPresent();
+  const reduced = useReducedMotion();
+
+  useLayoutEffect(() => {
+    const element = dialog.current!;
+    element.showModal();
+    return () => element.close();
+  }, []);
+
+  useLayoutEffect(() => {
+    const element = dialog.current!;
+    element.scrollTop = 0;
+    element.querySelector<HTMLElement>(".reader-close")?.focus({ preventScroll: true });
+  }, [id]);
+
+  return (
+    <motion.dialog
+      ref={dialog}
+      className="project-dialog"
+      data-leaving={!present}
+      aria-labelledby={`project-title-${id}`}
+      initial={reduced ? { opacity: 0 } : { x: "100%" }}
+      animate={{ opacity: 1, x: "0%" }}
+      transition={{ duration: reduced ? 0.12 : 0.46, ease: [0.22, 1, 0.36, 1] }}
+      exit={reduced ? { opacity: 0 } : { x: "100%", transition: { duration: 0.26, ease: [0.5, 0, 0.8, 0.4] } }}
+      onCancel={event => {
+        if (event.target !== event.currentTarget) return;
+        event.preventDefault();
+        if (present) onClose();
+      }}
+      onClick={event => {
+        if (present && event.target === event.currentTarget && event.clientX < event.currentTarget.getBoundingClientRect().left) onClose();
+      }}
+    >
+      <ProjectDossier key={id} story={projectStories[id]} order={order} onChange={onChange} onClose={onClose} />
+    </motion.dialog>
+  );
+}
 
 export function WorkExplorer() {
   const [filter, setFilter] = useState<Filter>("All work");
   const [selected, setSelected] = useState<string | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
   const visible = projectOrder.filter(id => filter === "All work" || projectStories[id].category === filter);
-  const story = selected ? projectStories[selected] : null;
 
+  // One history entry per visit to the reader. Browsing within it keeps Back
+  // pointed at the same collection, including its filter and scroll position.
   useEffect(() => {
-    if (!selected || !dialog.current) return;
-    const element = dialog.current;
-    const previousOverflow = document.body.style.overflow;
-    element.showModal(); element.scrollTop = 0;
-    document.body.style.overflow = 'hidden';
-    return () => { element.close(); document.body.style.overflow = previousOverflow; };
-  }, [selected]);
+    function restore() {
+      const params = new URLSearchParams(location.search);
+      const category = filters.find(item => item.toLowerCase() === params.get("category")) ?? "All work";
+      const id = params.get("project");
+      setFilter(category);
+      setSelected(id && projectOrder.includes(id) &&
+        (category === "All work" || projectStories[id].category === category) ? id : null);
+    }
+    restore();
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
 
-  return <main className="portfolio-collection">
-    <header className="collection-intro">
-      <div><p className="portfolio-kicker">Tsogt (Todd) Enkhbat</p><h1>Selected <em>work.</em></h1></div>
-      <div className="collection-biography">
-        <p>I won an international piano Grand Prix at <strong>7</strong>, started my first business at <strong>12</strong>, and reached <strong>$1 million in revenue by 17</strong>. After <strong>five years in the space industry</strong>, my focus is now <a href="/nomos" target="_blank" rel="noopener noreferrer">Nomos ↗</a>.</p>
-        <p className="collection-nomos-note"><span lang="el">νόμος</span> <em>(nómos)</em> is Greek for “law” or “custom.” The name reflects Nomos: a space infrastructure company connecting satellite, ground, and cloud systems.</p>
+  function changeFilter(item: Filter) {
+    const url = new URL(location.href);
+    if (item === "All work") url.searchParams.delete("category");
+    else url.searchParams.set("category", item.toLowerCase());
+    history.replaceState(null, "", url);
+    setFilter(item);
+  }
+
+  function open(id: string) {
+    const url = new URL(location.href);
+    url.searchParams.set("project", id);
+    if (selected) history.replaceState({ fromCollection: history.state?.fromCollection }, "", url);
+    else history.pushState({ fromCollection: true }, "", url);
+    setSelected(id);
+  }
+
+  function close() {
+    if (history.state?.fromCollection) {
+      history.back();
+    } else {
+      const url = new URL(location.href);
+      url.searchParams.delete("project");
+      history.replaceState(null, "", url);
+      setSelected(null);
+    }
+  }
+
+  return (
+    <main className="portfolio-collection">
+      <header className="collection-intro">
+        <h1>Portfolio</h1>
+        <div className="collection-biography">
+          <p>I won an international piano Grand Prix at <strong>7</strong>, started my first business at <strong>12</strong>, and reached <strong>$1 million in revenue by 17</strong>. After <strong>five years in the space industry</strong>, my focus is now <a href="/nomos" target="_blank" rel="noopener noreferrer">Nomos ↗</a>.</p>
+        </div>
+      </header>
+      <div className="collection-navigation">
+        <div className="collection-filters" role="group" aria-label="Filter projects">
+          {filters.map(item => <button key={item} aria-pressed={filter === item} onClick={() => changeFilter(item)}>{item}</button>)}
+        </div>
+        <span className="collection-hint" aria-live="polite">{visible.length} experiences</span>
       </div>
-    </header>
-    <div className="collection-navigation">
-      <div className="collection-filters" role="group" aria-label="Filter projects">{filters.map(item => <button key={item} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}</div>
-      <span className="collection-hint" aria-live="polite">{visible.length} experiences</span>
-    </div>
-    <div className="exhibit-grid">
-      {visible.map((id, index) => <PortfolioCard key={id} story={projectStories[id]} priority={index < 4} onOpen={() => setSelected(id)} />)}
-    </div>
-    <p className="collection-end">Select a project for my role, technical work, photographs, and results.</p>
-    <dialog ref={dialog} className="project-dialog" aria-labelledby={story ? `project-title-${story.id}` : undefined} onCancel={event => { if (event.target !== event.currentTarget) return; event.preventDefault(); setSelected(null); }} onClick={event => { if (event.target === event.currentTarget) setSelected(null); }}>
-      {story ? <div className="project-dialog-content">
-        <div className="dossier-bar"><span>{story.category} / {story.shortTitle || story.title}</span><button onClick={() => setSelected(null)} autoFocus>Back to collection <span>×</span></button></div>
-        <ProjectDossier key={story.id} story={story} />
-      </div> : null}
-    </dialog>
-  </main>;
+      <div className="exhibit-grid">
+        {visible.map((id, index) => (
+          <PortfolioCard key={id} story={projectStories[id]} index={index} onOpen={() => open(id)} />
+        ))}
+      </div>
+      <AnimatePresence>
+        {selected && <ProjectDialog id={selected} order={visible} onChange={open} onClose={close} />}
+      </AnimatePresence>
+    </main>
+  );
 }

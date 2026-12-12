@@ -1,4 +1,8 @@
 {
+  "/paper-assets/trex-sgr-a.jpg": {
+    "width": 4000,
+    "height": 2249
+  },
   "/paper-assets/nomos-card-hero.png": {
     "width": 2944,
     "height": 1648
@@ -144,8 +148,8 @@
     "height": 1600
   },
   "/paper-assets/halo/electronics-photo.jpg": {
-    "width": 1200,
-    "height": 1600
+    "width": 1536,
+    "height": 2048
   },
   "/paper-assets/halo/platform-photo.jpg": {
     "width": 1600,
@@ -434,5 +438,153 @@
   "/paper-assets/nomos-bg-still.png": {
     "width": 2944,
     "height": 1648
+  },
+  "/paper-assets/hur-website/home.jpg": {
+    "width": 1280,
+    "height": 720
+  },
+  "/paper-assets/hur-website/essay-workspace.jpg": {
+    "width": 2196,
+    "height": 1680
+  },
+  "/paper-assets/hur-website/essay-reuse-map.jpg": {
+    "width": 2196,
+    "height": 1112
+  },
+  "/paper-assets/hur-website/college-tracker-screen.jpg": {
+    "width": 2196,
+    "height": 1756
+  },
+  "/paper-assets/hur-website/deadline-calendar.jpg": {
+    "width": 2195,
+    "height": 2278
+  },
+  "/paper-assets/orgs/brown-shield.svg": {
+    "width": 172,
+    "height": 287
+  },
+  "/paper-assets/orgs/brown.svg": {
+    "width": 580,
+    "height": 287
+  },
+  "/paper-assets/orgs/cfa-logo.png": {
+    "width": 1230,
+    "height": 528
+  },
+  "/paper-assets/orgs/columbia-crown.svg": {
+    "width": 164,
+    "height": 148
+  },
+  "/paper-assets/orgs/csi-logo.png": {
+    "width": 500,
+    "height": 500
+  },
+  "/paper-assets/orgs/harvard-logo.svg": {
+    "width": 600,
+    "height": 165
+  },
+  "/paper-assets/orgs/harvard-shield.svg": {
+    "width": 140,
+    "height": 165
+  },
+  "/paper-assets/orgs/hur-clean.png": {
+    "width": 1842,
+    "height": 854
+  },
+  "/paper-assets/orgs/hur-compact.png": {
+    "width": 462,
+    "height": 160
+  },
+  "/paper-assets/orgs/hur.png": {
+    "width": 410,
+    "height": 190
+  },
+  "/paper-assets/orgs/marsa-clean.svg": {
+    "width": 55,
+    "height": 55
+  },
+  "/paper-assets/orgs/marsa.png": {
+    "width": 61,
+    "height": 57
+  },
+  "/paper-assets/orgs/mit-red.svg": {
+    "width": 411,
+    "height": 218
+  },
+  "/paper-assets/orgs/mitll.svg": {
+    "width": 53,
+    "height": 53
+  },
+  "/paper-assets/orgs/nasa-insignia.png": {
+    "width": 121,
+    "height": 102
+  },
+  "/paper-assets/orgs/nomos-clean.svg": {
+    "width": 532,
+    "height": 532
+  },
+  "/paper-assets/orgs/nomos.png": {
+    "width": 1024,
+    "height": 576
+  },
+  "/paper-assets/orgs/philharmonic.svg": {
+    "width": 170,
+    "height": 92
+  },
+  "/paper-assets/orgs/princeton-shield.png": {
+    "width": 240,
+    "height": 306
+  },
+  "/paper-assets/orgs/thrive-logo.png": {
+    "width": 400,
+    "height": 165
+  },
+  "/paper-assets/orgs/trend-home-clean.png": {
+    "width": 2170,
+    "height": 725
+  },
+  "/paper-assets/orgs/trend-home-compact.png": {
+    "width": 512,
+    "height": 67
+  },
+  "/paper-assets/orgs/trend-home.png": {
+    "width": 890,
+    "height": 160
+  },
+  "/paper-assets/orgs/trex-columbia.svg": {
+    "width": 1692,
+    "height": 252
+  },
+  "/paper-assets/orgs/trex-mit-lincoln.png": {
+    "width": 350,
+    "height": 350
+  },
+  "/paper-assets/orgs/trex-princeton.png": {
+    "width": 3705,
+    "height": 1001
+  },
+  "/paper-assets/orgs/trex-utah-state.svg": {
+    "width": 374,
+    "height": 36
+  },
+  "/paper-assets/orgs/utah-state-icon.svg": {
+    "width": 72,
+    "height": 55
+  },
+  "/paper-assets/orgs/wakayama-symbol.svg": {
+    "width": 104,
+    "height": 74
+  },
+  "/paper-assets/orgs/wakayama.png": {
+    "width": 173,
+    "height": 49
+  },
+  "/paper-assets/orgs/wakayama.svg": {
+    "width": 104,
+    "height": 314
+  },
+  "/paper-assets/orgs/y-combinator.svg": {
+    "width": 48,
+    "height": 48
   }
 }

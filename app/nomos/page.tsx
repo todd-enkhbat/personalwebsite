@@ -38,7 +38,7 @@ export default function NomosPage() {
       <section className="nomos-proof" aria-label="Nomos project numbers">
         <div className="nomos-proof__intro"><p className="nomos-label">What exists now</p><h2>Space infrastructure software: a network atlas, API, and Python SDK.</h2></div>
         <div className="nomos-proof__facts">
-          <details><summary><strong>$25k</strong><span>Grant funding secured</span></summary><p>Funding supports the solo-founder research and product work.</p></details>
+          <details><summary><strong>API + SDK</strong><span>Infrastructure software</span></summary><p>A FastAPI backend and Python SDK connect the interface to infrastructure catalogs and orbital calculations.</p></details>
           <details><summary><strong>30 pages</strong><span>Research and technology review</span></summary><p>A Columbia review of space policy, technology, and infrastructure capabilities.</p></details>
           <details><summary><strong>1 MVP</strong><span>Infrastructure software MVP</span></summary><p>FastAPI, Next.js, Python SDK, PostGIS and SGP4/Skyfield contact windows. Service booking and mission execution require provider integrations.</p></details>
         </div>

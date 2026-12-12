@@ -1,0 +1,163 @@
+html:has(.press-reader[open]), .press-reader:has(.press-zoom[open]) { overflow: hidden; }
+.press-reader {
+  --page: #fbfaf6;
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: min(92vw, 1120px);
+  height: fit-content;
+  max-width: none;
+  max-height: calc(100dvh - clamp(5dvh, (100dvh - 710px) / 2, 13dvh) - 5dvh);
+  padding: 0;
+  margin: clamp(5dvh, (100dvh - 710px) / 2, 13dvh) auto auto;
+  border: none;
+  background: var(--page);
+  color: #211d19;
+  box-shadow: 0 20px 56px #24170b29;
+  overscroll-behavior: contain;
+  scrollbar-color: #847466aa transparent;
+}
+.press-reader::backdrop, .press-zoom::backdrop { background: #261d1654; backdrop-filter: blur(5px); }
+.press-tools, .press-tools div, .press-tools button, .press-reader figcaption, .press-sources { display: flex; align-items: center; }
+.press-tools {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  justify-content: space-between;
+  padding: 5px 18px 5px 28px;
+  border-bottom: 1px solid var(--press-rule);
+  background: var(--page);
+  font: 12px/1.45 var(--font-mono);
+}
+.press-tools button { gap: 10px; justify-content: center; min-width: 44px; min-height: 44px; }
+.press-tools div button { font: 23px/1 var(--font); }
+.press-tools svg { width: 16px; }
+.press-tools > span { color: var(--press-muted); }
+.press-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+  grid-template-areas: "heading heading" "media copy" "figures figures";
+  column-gap: clamp(28px, 3.35vw, 48px);
+  padding: clamp(24px, 3.4vw, 48px);
+}
+.press-reading header { grid-area: heading; margin-bottom: 30px; }
+.press-reading h2 { margin: 0; font: 500 clamp(38px, 4vw, 56px)/1.02 var(--font); letter-spacing: -.035em; text-wrap: balance; }
+.press-byline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 10px;
+  font: 18px/1.3 var(--font);
+  color: var(--accent);
+}
+.press-byline p { margin: 0; }
+.press-byline .press-site { min-height: 36px; font-size: 18px; gap: 8px; }
+.press-byline .press-symbol { width: 24px; height: 24px; }
+.press-byline .press-wordmark { width: auto; height: 17px; margin-right: 3px; }
+.press-byline .press-site strong, .press-copy a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: #8b294274;
+}
+.press-byline time { white-space: nowrap; }
+.press-byline span { padding-inline: 4px; }
+.press-media { grid-area: media; }
+.press-copy {
+  grid-area: copy;
+  font: 400 clamp(18px, 1.42vw, 20px)/1.45 var(--font);
+  text-wrap: pretty;
+}
+.press-copy p { margin: 16px 0 0; }
+.press-copy .press-lead { margin: 0; font-size: 1.3em; line-height: 1.24; letter-spacing: -.012em; }
+.press-audience, .press-reader figcaption, .press-player, .press-zoom button {
+  font: 12px/1.55 var(--font-mono);
+  color: var(--press-muted);
+}
+.press-sources { margin-top: 22px; padding-top: 6px; border-top: 1px solid var(--press-rule); flex-wrap: wrap; column-gap: 22px; }
+.press-copy a { color: var(--accent); font-weight: 700; }
+.press-sources a { display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; }
+.press-reader figure { margin: 0; min-width: 0; }
+.press-reader figcaption { justify-content: space-between; gap: 12px; margin-top: 9px; font-size: 11px; line-height: 1.45; }
+.press-figures { grid-area: figures; display: flex; gap: 24px; margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--press-rule); }
+.press-figures figure { flex: 1; }
+.press-photo > button, .press-recording > button, .press-player {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+}
+.press-photo > button { cursor: zoom-in; aspect-ratio: 1.5; }
+.press-reading[data-piece=unread-journal] .press-media button { aspect-ratio: 1024 / 586; }
+.press-figures .press-photo button, .press-reading:is([data-piece=mars-is-not-far],[data-piece=mars-v-spot]) .press-media button {
+  background: #eceae4;
+  aspect-ratio: auto;
+  height: clamp(270px, 48dvh, 510px);
+}
+.press-photo > button span {
+  z-index: 1;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: var(--page);
+  width: 28px;
+  font: 20px/28px var(--font);
+}
+.press-photo img { object-fit: contain; }
+.press-media .press-photo img, .press-recording img { object-fit: cover; }
+.press-reading:is([data-piece=mars-is-not-far],[data-piece=mars-v-spot]) .press-media img { object-fit: contain; }
+.press-recording button svg { z-index: 1; width: 52px; color: #fff; transition: transform 200ms var(--press-ease); }
+.press-recording circle { fill: #1e1714af; }
+.press-recording path { fill: currentColor; stroke: none; }
+.press-player { background: #211d19; color: #fbfaf6; }
+.press-media-error { font: 18px/1.4 var(--font); }
+.press-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+.press-player--instagram { aspect-ratio: auto; max-width: 410px; height: min(640px, 72dvh); margin: auto; }
+.press-zoom {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100dvh;
+}
+.press-zoom::backdrop { background: #191611ec; }
+.press-zoom img { object-fit: contain; padding: 54px 16px 16px; pointer-events: none; }
+.press-zoom button { position: absolute; right: 12px; top: 4px; min-height: 44px; padding: 0 15px; color: #fff; z-index: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .press-tools button:hover { color: var(--accent); }
+  .press-reader a:hover { text-decoration: underline; }
+  .press-recording button:hover svg { transform: scale(1.07); }
+}
+@media (max-width: 760px) {
+  .press-reader { width: 100vw; height: 100dvh; margin: 0; max-height: none; }
+  .press-tools { padding: 4px 8px 4px 18px; font-size: 11px; }
+  .press-reading { display: block; max-width: 630px; margin: 0 auto; padding: 25px 24px 32px; }
+  .press-reading header { margin-bottom: 20px; }
+  .press-reading h2 { font-size: clamp(33px, 6vw, 42px); }
+  .press-byline { margin-top: 10px; font-size: 16px; }
+  .press-byline .press-site { font-size: 16px; }
+  .press-media { margin-bottom: 24px; }
+  .press-figures { flex-direction: column; }
+  .press-player--instagram { height: 68dvh; }
+}
+@media (max-width: 540px) {
+  .press-tools:has(div) > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .press-reading:is([data-piece=mars-is-not-far],[data-piece=mars-v-spot]) .press-media button { height: clamp(220px, 33dvh, 310px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .press-reading > * { animation: press-page-in 220ms var(--press-ease); }
+  @keyframes press-page-in {
+    from { opacity: .45; transform: translateY(5px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .press-recording button svg { transition: none; transform: none !important; }
+}
