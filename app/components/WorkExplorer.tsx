@@ -108,14 +108,14 @@ export function WorkExplorer() {
       <header className="collection-intro">
         <h1>Portfolio</h1>
         <div className="collection-biography">
-          <p>I won an international piano Grand Prix at <strong>7</strong>, started my first business at <strong>12</strong>, and reached <strong>$1 million in revenue by 17</strong>. After <strong>five years in the space industry</strong>, my focus is now <a href="/nomos" target="_blank" rel="noopener noreferrer">Nomos ↗</a>.</p>
+          <p>I won an international piano Grand Prix at <strong>7</strong>, started my first business at <strong>12</strong>, and reached <strong>$1 million in revenue by 17</strong>. After <strong>five years in the space industry</strong>, I founded <a href="/nomos">Nomos Orbital</a>, a space infrastructure company.</p>
         </div>
       </header>
       <div className="collection-navigation">
         <div className="collection-filters" role="group" aria-label="Filter projects">
           {filters.map(item => <button key={item} aria-pressed={filter === item} onClick={() => changeFilter(item)}>{item}</button>)}
         </div>
-        <span className="collection-hint" aria-live="polite">{visible.length} experiences</span>
+        <span className="sr-only" aria-live="polite">{visible.length} projects</span>
       </div>
       <div className="exhibit-grid">
         {visible.map((id, index) => (

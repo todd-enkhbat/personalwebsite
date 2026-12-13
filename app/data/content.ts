@@ -62,13 +62,13 @@ export const publicationSites = {
     href: "https://orchlon.edu.mn/", shortName: "Orchlon", logo: "/paper-assets/orgs/orchlon.png"
   },
   "NOVA X SPACE": {
-    href: "https://www.novax.space/", shortName: "NOVA X", logo: "/paper-assets/orgs/nova-x.png"
+    href: "https://www.novax.space/", shortName: "NOVA X", logo: "/paper-assets/orgs/nova-x-clear.png"
   },
   "UNREAD Today": {
     href: "https://unread.today/", shortName: "UNREAD", logo: "/paper-assets/orgs/unread.png"
   },
   "Deeptech Decoded": {
-    href: "https://deeptech-decoded.com/", shortName: "Deeptech Decoded", logo: "/paper-assets/orgs/deeptech-decoded.png"
+    href: "https://deeptech-decoded.com/", shortName: "Deeptech Decoded", logo: "/paper-assets/orgs/deeptech-clear.png"
   },
   "Johnathan Bi": { href: "https://www.johnathanbi.com/", shortName: "Johnathan Bi" },
   "Columbia Entrepreneurship": {
@@ -83,7 +83,7 @@ export const publicationSites = {
   "CNN World": {
     href: "https://edition.cnn.com/world", shortName: "CNN", logo: "/paper-assets/orgs/cnn.ico"
   },
-  "MARS-V": { href: "/work/mars-v", shortName: "MARS-V" }
+  "MARS-V": { href: "/work/mars-v", shortName: "MARS-V", logo: "/paper-assets/orgs/marsa-seal.png" }
 } satisfies Record<string, PublicationSite>;
 
 export type PublicationFigure = {
@@ -138,22 +138,8 @@ export type MindShelf = {
   books: ShelfBook[];
 };
 
-export type CalendarLane = {
-  label: string;
-  title: string;
-  note: string;
-  tone: "solid" | "dashed" | "event";
-  dates?: string;
-  open?: boolean;
-  href?: string;
-  logo?: string;
-  image?: string;
-  org?: string;
-};
-
 export const meetInvite = {
-  eyebrow: "Open door",
-  body: "Conversation, coffee, a walk -- say hello if you're nearby.",
+  body: "I’m based in New York, near Columbia. Let’s meet for coffee or a walk.",
   cta: "Let's grab coffee",
   ctaHref: "https://calendar.app.google/3W9cPNgdQNXhHL1t7"
 };
@@ -166,12 +152,12 @@ export const person = {
   tagline: "Physics, spacecraft engineering, and space infrastructure",
   opener: "Hi, I’m Todd. I founded",
   openerEmphasis: "Nomos Orbital",
-  openerTail: "— a space infrastructure company.",
+  openerTail: ", a space infrastructure company.",
   letter:
-    "I double major in Philosophy and Physics at Columbia University as a John Jay Scholar, with a minor in AI. I founded Nomos Orbital, a space infrastructure company, and work on spacecraft CAD, thermal analysis, and downlink studies for T-REX. Previously, I worked on exoplanet modeling at Harvard & Smithsonian CfA and product strategy at ONDO Space. Before Columbia, I founded Trend Mart Group in Ulaanbaatar, a self-funded retail business with four locations and more than $1 million in lifetime revenue.",
-  inspiration: "I take inspiration from Brendan McCord's idea of a Benjamin-Franklin-like figure who is a philosopher founder.",
+    "I study philosophy and physics at Columbia University as a John Jay Scholar, with a minor in AI. On T-REX, a proposed space telescope, I work on spacecraft design, thermal analysis, and communications. Previously, I modeled exoplanets at the Harvard & Smithsonian Center for Astrophysics and worked on product strategy at ONDO Space.",
+  business: "Before Columbia, I founded Trend Mart Group in Ulaanbaatar. The business grew to four stores and earned over $1 million in revenue without outside funding.",
   researchInterests:
-    "I research and write about space, civilization, the political and ethical dilemmas of a life well lived, classics, Buddhism, and AI. I often think about sentient beings on cosmic timescales. In the future, I’d like to explore self-replicating robots (robonauts), machine consciousness, and psi in machines.",
+    "I write about space, civilization, the classics, Buddhism, and AI. What would a good life look like for sentient beings on cosmic timescales?",
   emails: {
     academic: "tsogt.e@columbia.edu",
     academicAlt: "te2346@columbia.edu",
@@ -207,7 +193,7 @@ export const linkedReferences: LinkItem[] = [
     external: true
   },
   { label: "Brendan McCord", href: "https://brendanmccord.com", external: true },
-  { label: "Harvard Smithsonian", href: "https://cfa.harvard.edu", external: true },
+  { label: "Harvard & Smithsonian Center for Astrophysics", href: "https://cfa.harvard.edu", external: true },
   { label: "ONDO Space", href: "https://ondospace.com", external: true },
   { label: "Seraphim", href: "https://seraphim.vc", external: true },
   {
@@ -234,7 +220,7 @@ export const work: WorkItem[] = [
     title: "Nomos Orbital",
     role: "Founder",
     place: "New York, NY",
-    dates: "June 2026-Present",
+    dates: "June 2026 to Present",
     featured: true,
     blurb: "Founder of a space infrastructure company connecting satellite, ground & cloud",
     summary:
@@ -259,7 +245,7 @@ export const work: WorkItem[] = [
     title: "T-REX Black Hole Explorer",
     role: "Founding Engineer",
     place: "Providence / distributed",
-    dates: "April 2025-Present",
+    dates: "April 2025 to Present",
     featured: true,
     blurb:
       "T-REX is a student-developed NASA Pioneers mission proposal for an 86 GHz LEO radio telescope targeting time-resolved black-hole imaging. Work includes spacecraft CAD, thermal/structural analysis, and subsystem integration.",
@@ -348,7 +334,7 @@ export const work: WorkItem[] = [
     title: "Thrive Agritech (YC)",
     role: "GTM Strategy Intern",
     place: "New York / remote",
-    dates: "October 26, 2025 - December 14, 2025",
+    dates: "October 26, 2025 to December 14, 2025",
     featured: true,
     blurb: "GTM Strategy Intern: Leamington expansion, 100+ calls, infrastructure positioning",
     summary:
@@ -409,7 +395,7 @@ export const work: WorkItem[] = [
     title: "MARS-V",
     role: "Core Member · Design & Engineering",
     place: "Mongolia / MDRS Utah",
-    dates: "September 2023 - February 2025",
+    dates: "September 2023 to February 2025",
     featured: true,
     blurb: "EVA suit engineering for MDRS and public campaigns for Mars analog infrastructure",
     summary:
@@ -428,12 +414,12 @@ export const work: WorkItem[] = [
     title: "International Space Balloon Summit",
     role: "Organizer",
     place: "Ulaanbaatar, Mongolia",
-    dates: "March 22–23, 2024",
+    dates: "March 22 and 23, 2024",
     featured: true,
     blurb:
       "Two-day summit under presidential patronage, public balloon launch + scientific conference",
     summary:
-      "The Mongolian Space Research and Science Agency organized the International Space Balloon Summit on March 22–23, 2024, under the patronage of the President of Mongolia. Co-organized with the Ministry of Digital Development, Innovation, and Communications, Koosen Technology College of MUST, New Mongol Technology College, Mongol Koosen, and partner institutions. Day 1: public space balloon launch at the 360 Archery Range of the National Park (March 22). Day 2: Space Balloon Scientific Conference.",
+      "The Mongolian Space Research and Science Agency organized the International Space Balloon Summit on March 22 and 23, 2024, under the patronage of the President of Mongolia. Co-organized with the Ministry of Digital Development, Innovation, and Communications, Koosen Technology College of MUST, New Mongol Technology College, Mongol Koosen, and partner institutions. Day 1: public space balloon launch at the 360 Archery Range of the National Park (March 22). Day 2: Space Balloon Scientific Conference.",
     achievements: [
       "Summit under patronage of the President of Mongolia",
       "Co-organized with Ministry of Digital Development, Innovation, and Communications and academic partners",
@@ -448,7 +434,7 @@ export const work: WorkItem[] = [
     title: "Starry Tours Mongolia",
     role: "Founder",
     place: "Mongolia",
-    dates: "2023-2024",
+    dates: "2023 to 2024",
     blurb: "First establishment of astro-tourism in Mongolia: dark skies, telescopes, nomadic sky culture",
     summary:
       "Founded Starry Tours Mongolia, the country’s first dedicated astro-tourism project, to bring astronomy engagement and unconventional night-sky experiences to travelers and local audiences under some of Asia’s darkest skies.",
@@ -465,7 +451,7 @@ export const work: WorkItem[] = [
     title: "Kublai Institute of Astrophysics",
     role: "Astrophysics Research Intern",
     place: "Mongolia",
-    dates: "June 2023 - March 2024",
+    dates: "June 2023 to March 2024",
     blurb: "Sole research intern: penumbral lunar eclipses under cosmonaut Gurragchaa",
     summary:
       "Only research intern at Mongolia’s astronomy observatory under guidance of the first cosmonaut from Mongolia, Mr. Gurragchaa, penumbral lunar eclipse studies and planetarium commentary.",
@@ -501,7 +487,7 @@ export const work: WorkItem[] = [
     title: "Concert Piano",
     role: "Solo Performer | Concert Pianist",
     place: "Benasque, Aragon, Spain",
-    dates: "Jan 2016 - Dec 2018",
+    dates: "Jan 2016 to Dec 2018",
     blurb: "International competitions and stages from Spain to Windsor and Moscow",
     summary:
       "Eleven years at the instrument under pianist Saya Sangidorj (Saya Piano School / C.E.M. Tchaikovsky Huesca). Professional invitations from Carnegie Hall and the Mongolian Musical Conservatory; stages including the Queen’s palace, Windsor Castle, and the Mongolian Philharmonic; Grand Prix, gold, and silver across France, Spain, Italy, England, South Korea, and Russia.",
@@ -519,7 +505,7 @@ export const work: WorkItem[] = [
     title: "HUR. (EdTech)",
     role: "COO & Founder",
     place: "Ulaanbaatar, Mongolia",
-    dates: "April 2024 - November 2025",
+    dates: "April 2024 to November 2025",
     featured: true,
     blurb: "COO & Founder: 22 educators and staff, 120+ colleges, student research hub",
     summary:
@@ -538,7 +524,7 @@ export const work: WorkItem[] = [
     title: "Trend Mart Group",
     role: "Founder & CEO",
     place: "Ulaanbaatar, Mongolia",
-    dates: "2017-2024",
+    dates: "2017 to 2024",
     featured: true,
     blurb: "Founder from age 12: $1M+ revenue, #1 toy seller, 4 locations, zero funding",
     summary:
@@ -566,7 +552,7 @@ export const portfolioRows: PortfolioRow[] = [
         label: "Nomos",
         description:
           "Founder of Nomos Orbital, a space infrastructure company spanning satellite, ground & cloud. FastAPI · Next.js · SGP4.",
-        image: "/paper-assets/nomos-card-hero.png",
+        image: "/paper-assets/nomos-reference/coast.webp",
         href: "/nomos"
       },
       {
@@ -665,7 +651,7 @@ export const portfolioRows: PortfolioRow[] = [
         role: "Organizer",
         label: "Balloon Summit",
         description:
-          "March 22–23, 2024, presidential patronage; public balloon launch at National Park + scientific conference with ministry and university co-organizers.",
+          "March 22 and 23, 2024, presidential patronage; public balloon launch at National Park + scientific conference with ministry and university co-organizers.",
         image: "/paper-assets/balloon-summit-launch.jpg",
         href: "/work/balloon-summit"
       },
@@ -784,46 +770,8 @@ export const organizationLinks: LinkItem[] = [
   }
 ];
 
-export const nomos = {
-  hero: {
-    label: "NOMOS ORBITAL / SPACE INFRASTRUCTURE",
-    headline: "Space infrastructure connecting satellite, ground, and cloud systems.",
-    lede: "Nomos Orbital is a space infrastructure company. Its current software combines satellite catalogs, ground-station records, and calculated orbital contact windows."
-  },
-  continuity: {
-    label: "THE PLANNING PROBLEM",
-    headline: "A satellite pass is only one part of a mission.",
-    body: "An observation also needs a ground contact to receive its data and compute resources to process it. Nomos brings these choices into one plan so users can compare feasibility and inspect the information behind a recommendation."
-  },
-  cortex: {
-    label: "PRODUCT WORKFLOW",
-    headline: "From a mission objective to ranked infrastructure options.",
-    body: "The current software combines orbital calculations with sourced infrastructure records. The public demo uses real orbital mathematics over pinned public data; compute execution, detections, and confidence scores are simulated. Provider capabilities still require confirmation.",
-    loops: [
-      ["Define the mission", "Specify the observation or space-data objective and its constraints."],
-      ["Calculate access", "Use SGP4 and Skyfield to calculate orbital passes and contact windows."],
-      ["Compare plans", "Review satellite, ground, and compute options with their sources and unresolved constraints."]
-    ]
-  },
-  requirements: [
-    ["Traceable sources", "Keep catalog entries, station locations, and capability sources attached to the plan."],
-    ["Calculated contact windows", "Use orbital propagation to estimate when a spacecraft can communicate with a ground station."],
-    ["Explicit integration status", "Distinguish a planning recommendation from a booked service or an executed mission."]
-  ],
-  research: [
-    ["R-01", "Space infrastructure review", "A 30-page review of policy, technology, and capabilities completed at Columbia.", "FOUNDATIONAL RESEARCH"],
-    ["R-02", "Orbital access", "SGP4 and Skyfield calculations for satellite passes and ground contact windows.", "IMPLEMENTED IN MVP"],
-    ["R-03", "Provider capabilities", "Sourced infrastructure records and explicit gaps where provider integrations are incomplete.", "PRODUCT DEVELOPMENT"],
-    ["R-04", "Autonomy during communication delays", "Longer-term research into what a spacecraft can decide locally when Earth contact is unavailable.", "RESEARCH DIRECTION"],
-    ["R-05", "Preserving mission context", "Longer-term research into retaining data provenance and decision history across tools and operators.", "RESEARCH DIRECTION"]
-  ],
-  program: [
-    ["Mission-planning MVP", "Next.js interface, FastAPI backend, and Python SDK."],
-    ["Network atlas", "PostGIS-backed infrastructure records with ground-station locations and orbital geometry."],
-    ["Contact-window calculations", "SGP4 and Skyfield support the orbital access calculations."],
-    ["Provider integrations", "Booking and execution require provider connections beyond the current planning workflow."]
-  ]
-};
+// Guest directory and batch labels at deeptech-decoded.com/guests, December 2026.
+export const deeptechGuests = { total: 18, yc: 16 };
 
 export const publications: PublicationPiece[] = [
   {
@@ -867,20 +815,19 @@ export const publications: PublicationPiece[] = [
     format: "Journal profile",
     venue: "UNREAD Today",
     summary: "A day in New York, from physics at Columbia to a proposal for a radio telescope in space.",
-    intro: "UNREAD asked me to walk readers through an ordinary day in New York, hour by hour.",
-    body: "The profile follows my physics studies at Columbia and my work on T-REX, a proposed radio telescope in space. Its target is Sagittarius A*, the black hole at the center of our galaxy.",
-    note: "The day appears as a timeline online and as a newspaper spread in the print edition distributed across Mongolia.",
+    intro: "An ordinary day in New York, hour by hour.",
+    body: "UNREAD followed me from physics classes at Columbia to an evening working on T-REX, a proposed space telescope for observing the black hole at the center of our galaxy.",
     image: "/paper-assets/pub-unread-source.png",
     previewImage: "/paper-assets/pub-unread-print.png",
-    imageCaption: "UNREAD Today’s online edition of the profile.",
+    imageCaption: "The online journal",
     href: "https://unread.today/c/journal-tsogt",
-    relatedLinks: [{ label: "UNREAD Newspaper", href: "https://newspaper.mn/" }, { label: "The T-REX project", href: "/work/trex" }],
+    relatedLinks: [{ label: "Newspaper", href: "https://newspaper.mn/" }, { label: "T-REX", href: "/work/trex" }],
     linkLabel: "Read full interview",
     audience: [{ value: "10,000", label: "Print copies" }, { value: "~100,000", label: "Views" }],
     figures: [
       {
         image: "/paper-assets/pub-unread-print.png",
-        caption: "The profile in UNREAD’s print edition."
+        caption: "The print edition in Mongolia"
       }
     ]
   },
@@ -891,24 +838,27 @@ export const publications: PublicationPiece[] = [
     context: "film-audio",
     format: "Podcast series",
     venue: "Deeptech Decoded",
-    summary: "A podcast and newsletter with founders and researchers working in quantum technology, AI, and space.",
-    intro: "What has to happen between a promising research result and a product someone can use?",
-    body: "I’m a founding member of Deeptech Decoded. We ask founders, researchers, and operators to walk us through the technical decisions behind their work, from quantum technology to infrastructure in orbit.",
-    note: "The series pairs recorded conversations with a newsletter, so readers can follow a topic across episodes.",
-    image: "/paper-assets/pub-deeptech-decoded.png",
-    recordingTitle: "Deeptech Decoded · Featured episode",
-    videoEmbed: "https://www.youtube.com/embed/QA14lpyDOuE",
+    summary: `Conversations with ${deeptechGuests.total} guests, including the founders of Starcloud, Spaceium, and GRU Space.`,
+    intro: "Could a data center run in orbit? Philip Johnston of Starcloud joined us to talk through the engineering.",
+    body: "I’m a founding member of Deeptech Decoded. Our guests have included founders building quantum computers, orbital refueling stations, and a hotel on the Moon.",
+    image: "/paper-assets/pub-starcloud.webp",
+    recordingTitle: "Philip Johnston of Starcloud on data centers in space",
+    videoEmbed: "https://www.youtube.com/embed/lhnhzKGKdpk",
     relatedLinks: [
       {
-        label: "Watch the featured episode",
+        label: "Starcloud episode",
+        href: "https://www.youtube.com/watch?v=lhnhzKGKdpk"
+      },
+      {
+        label: "Hop Aero episode",
         href: "https://www.youtube.com/watch?v=QA14lpyDOuE"
       },
       {
-        label: "Episodes on YouTube",
+        label: "YouTube",
         href: "https://www.youtube.com/@deeptechdecodedai/videos"
       },
       {
-        label: "Episodes & newsletter",
+        label: "All episodes",
         href: "https://deeptech-decoded.com/episodes"
       }
     ]
@@ -925,6 +875,7 @@ export const publications: PublicationPiece[] = [
     body: "In this exchange with Johnathan Bi, we compared the stability of Sparta’s institutions with the demands of Roman expansion. Rome poses a puzzle. Could conflict among its citizens help keep the republic alive?",
     note: "The recording opens at 30:37, where our exchange begins.",
     image: "/paper-assets/pub-1.png",
+    previewImage: "/paper-assets/reading-collage/lamplit-shelves.jpg",
     recordingTitle: "Johnathan Bi · Machiavelli lecture",
     href: "https://www.youtube.com/watch?v=zXUvEN-LI_M&t=1837s",
     videoEmbed: "https://www.youtube.com/embed/zXUvEN-LI_M?start=1837&rel=0",
@@ -963,9 +914,8 @@ export const publications: PublicationPiece[] = [
       { label: "Science Café Ulaanbaatar", href: "https://www.instagram.com/sciencecafeub/" },
       " for a day of speeches, consultations, and hands-on science experiments."
     ],
-    note: "For a student with a question about their own education, the most useful part of a public talk might be the conversation that follows. The consultations made time for those questions.",
-    image: "/paper-assets/reading-collage/sunlit-study.jpg",
-    imageCaption: "A sunlit study room. Illustrative photograph.",
+    image: "/paper-assets/hur-website/science-cafe.webp",
+    imageCaption: "The Science Café event in Ulaanbaatar.",
     relatedLinks: [{ label: "HUR Education in the portfolio", href: "/work/hur" }]
   },
   {
@@ -979,9 +929,9 @@ export const publications: PublicationPiece[] = [
     summary: "A talk at MICC on finance, accelerationism, and the future of work in space.",
     intro: "What kinds of work would a space economy create, and who would finance them?",
     body: "During my summer at MICC, I gave a talk about the history of work. I drew on Yuval Noah Harari’s writing to trace how changes in technology have shaped the way people organize labor.",
-    note: "At an investment bank, accelerationism raised a question of timing. A space company might spend years building infrastructure before it earns its first dollar. If we want technology to advance faster, who will invest in that interval?",
-    image: "/paper-assets/micc-hero.jpg",
-    imageCaption: "Looking up through the financial district. Illustrative photograph.",
+    note: "A space company can spend years building infrastructure before it earns its first dollar. Who finances those years?",
+    image: "/paper-assets/micc-portrait.webp",
+    imageCaption: "At MICC’s office in Ulaanbaatar.",
     relatedLinks: [{ label: "My summer at MICC", href: "/work/micc" }]
   },
   {
@@ -1378,60 +1328,26 @@ export const mindShelves: MindShelf[] = [
   }
 ];
 
-export const calendarLanes: CalendarLane[] = [
+export const pastItinerary = [
+  { dates: "Aug 8 to 20", title: "San Francisco" },
+  { dates: "Aug 20 to 26", title: "Los Angeles" },
+  { dates: "Aug 26 to Sep 1", title: "Seattle and Redmond" },
   {
-    label: "Based in",
-    title: "New York",
-    note: "Around Columbia, coffee welcome.",
-    tone: "solid",
-    open: false
-  },
-  {
-    label: "Past itinerary",
-    dates: "Aug 8-20",
-    title: "San Francisco",
-    note: "Previous Bay Area travel plan.",
-    tone: "dashed",
-    open: false
-  },
-  {
-    label: "Past itinerary",
-    dates: "Aug 20-26",
-    title: "Los Angeles",
-    note: "Previous Los Angeles travel plan.",
-    tone: "dashed",
-    open: false
-  },
-  {
-    label: "Past itinerary",
-    dates: "Aug 26 - Sep 1",
-    title: "Seattle · Redmond",
-    note: "Previous Washington-area travel plan.",
-    tone: "dashed",
-    open: false
-  },
-  {
-    label: "Past itinerary",
-    dates: "Sep 23-24",
+    dates: "Sep 23 to 24",
     title: "Houston",
-    note: "Payload Off World · Space Center Houston",
-    tone: "event",
-    open: false,
-    org: "Payload",
-    href: "https://payloadspace.com/event/off-world/",
-    logo: "/paper-assets/events/payload-logo-pro.svg",
-    image: "/paper-assets/events/off-world-summit.jpg"
+    event: "Payload Off World at Space Center Houston",
+    href: "https://payloadspace.com/event/off-world/"
   }
 ];
 
 export const calendarPhotos: { src: string; alt: string; wide?: boolean }[] = [
   { src: "/paper-assets/calendar/nypl.jpg", alt: "New York Public Library at night" },
-  { src: "/paper-assets/calendar/russian-tea-room.jpg", alt: "Russian Tea Room awning on a rainy street" },
   { src: "/paper-assets/calendar/world-leaders-forum.jpg", alt: "Columbia University World Leaders Forum", wide: true },
-  { src: "/paper-assets/calendar/fayerweather.jpg", alt: "Fayerweather Hall at Columbia in evening light" },
+  { src: "/paper-assets/calendar/russian-tea-room.jpg", alt: "Russian Tea Room awning on a rainy street" },
   { src: "/paper-assets/calendar/subway-sign.jpg", alt: "Downtown and Brooklyn subway sign", wide: true },
+  { src: "/paper-assets/calendar/fayerweather.jpg", alt: "Fayerweather Hall at Columbia in evening light" },
   { src: "/paper-assets/calendar/bridge.jpg", alt: "Stone bridge tower against blue sky", wide: true },
-  { src: "/paper-assets/calendar-visual.jpg", alt: "Calendar visual", wide: true },
+  { src: "/paper-assets/calendar-visual.jpg", alt: "Alma Mater and the columns of Low Library at Columbia" },
   { src: "/paper-assets/calendar/utopia.jpg", alt: "UTOPIA on a screen", wide: true }
 ];
 
@@ -1566,16 +1482,16 @@ export const contactMap: { left: ContactMapItem[]; right: ContactMapItem[] } = {
 export const trainings = [
   {
     id: "philosophy",
-    title: "Philosophical Training",
+    title: "Philosophy",
     subtitle: "Classical philosophy, Buddhism, and the philosophy of physics",
     body: "I study classical philosophy at Columbia, with a particular interest in David Albert’s work on time and statistical mechanics. Outside the syllabus, I study Buddhist philosophy with Tibetan teachers in the Nalanda lineage and read Jorge Luis Borges.",
     image: "/paper-assets/train-armillary.png"
   },
   {
     id: "physics",
-    title: "Physics Training",
+    title: "Physics",
     subtitle: "Columbia physics and spacecraft engineering",
-    body: "I double major in philosophy and physics at Columbia, with a minor in AI. Brian Greene’s Origins and Meaning course connected cosmology with readings by Russell, Tolstoy, and Ernest Becker. My project work includes exoplanet modeling, EVA suit research, Mars habitat systems, and spacecraft studies for T-REX.",
+    body: "Brian Greene’s Origins and Meaning course connected cosmology with readings by Russell, Tolstoy, and Ernest Becker. My project work includes exoplanet modeling, EVA suit research, Mars habitat systems, and spacecraft studies for T-REX.",
     image: "/paper-assets/train-column.png"
   }
 ];

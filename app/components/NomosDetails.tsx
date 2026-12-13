@@ -1,72 +1,75 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 type ReferenceImage = { src: string; alt: string; caption: string; width: number; height: number };
-const recordImages: ReferenceImage[] = [
-  { src: "/paper-assets/nomos-reference/production.webp", alt: "Gloved technician handling two golden phonograph records", caption: "Making the record: a physical artifact carrying sounds and images of Earth.", width: 1280, height: 1296 }
-];
-const productImage: ReferenceImage = {
-  src: "/paper-assets/nomos-product.png", alt: "Nomos network atlas interface showing orbital geometry and ground-station infrastructure", caption: "Nomos network atlas. The demo combines infrastructure records and orbital calculations; compute execution is simulated.", width: 1280, height: 720
-};
 
-function NomosLightbox({ images, index, onBrowse, onClose, label }: { images: ReferenceImage[]; index: number; onBrowse: (offset: number) => void; onClose: () => void; label: string }) {
+function NomosPhoto({ photo }: { photo: ReferenceImage }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const captionId = useId();
-  useEffect(() => {
-    const element = dialog.current;
-    if (!element) return;
-    const previous = document.body.style.overflow;
-    element.showModal();
-    document.body.style.overflow = "hidden";
-    return () => { element.close(); document.body.style.overflow = previous; };
-  }, []);
-  const current = images[index];
-  return <dialog ref={dialog} className="nomos-photo-lightbox" style={{ width: `min(96vw, ${70 * current.width / current.height}dvh)` }} aria-label={label} aria-describedby={captionId}
-    onCancel={event => { event.preventDefault(); onClose(); }}
-    onClick={event => { if (event.target === event.currentTarget) onClose(); }}
-    onKeyDown={event => { if (images.length > 1 && ["ArrowLeft", "ArrowRight"].includes(event.key)) { event.preventDefault(); onBrowse(event.key === "ArrowLeft" ? -1 : 1); } }}>
-    <button type="button" className="nomos-photo-close" onClick={onClose}>Close image ×</button>
-    <figure><Image src={current.src} alt={current.alt} width={current.width} height={current.height} sizes="95vw" /><figcaption id={captionId} aria-live="polite">{current.caption}</figcaption></figure>
-    {images.length > 1 ? <div className="nomos-photo-pagination"><button type="button" onClick={() => onBrowse(-1)}>← Previous</button><span>{index + 1} / {images.length}</span><button type="button" onClick={() => onBrowse(1)}>Next →</button></div> : null}
-  </dialog>;
+  const { width, height, src, alt, caption } = photo;
+  return <figure className="nomos-photo">
+    <button type="button" onClick={() => dialog.current?.showModal()} aria-label={`Enlarge: ${alt}`} aria-haspopup="dialog">
+      <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 800px) 92vw, 52vw" />
+    </button>
+    <figcaption>{caption}</figcaption>
+    <dialog className="nomos-photo-lightbox" ref={dialog} aria-label={alt}
+      onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
+      <button type="button" onClick={() => dialog.current?.close()}>Close image</button>
+      <Image src={src} alt={alt} width={width} height={height} sizes="95vw" quality={95} />
+    </dialog>
+  </figure>;
+}
+
+const harborViews = [
+  {
+    label: "Request",
+    description: "Find the latest image covering all of New York Harbor between October 4 and November 3, 2026.",
+  },
+  {
+    label: "Archive search",
+    description: "Sentinel-2C captured the harbor on November 2. The scene was already on the ground, so the request needed no new satellite pass.",
+  },
+  {
+    label: "Result",
+    description: "Astra fetched 10.49 MB of a 313.22 MB file. A local CPU cropped the harbor to 785 × 1024 pixels and produced a GeoTIFF and a PNG.",
+  }
+];
+
+export function NomosHarbor() {
+  const [active, setActive] = useState(0);
+  const result = active === 2;
+  const caption = "Modified Copernicus Sentinel data (2026) via Microsoft Planetary Computer.";
+  return <section id="continuity" className="nomos-band nomos-harbor">
+    <div>
+      <h2>Find an image of <em>New York Harbor</em></h2>
+      <div role="group" aria-label="Recorded satellite request" className="nomos-stages">
+        {harborViews.map((view, index) =>
+          <button key={view.label} type="button" aria-pressed={active === index} onClick={() => setActive(index)}>{view.label}</button>
+        )}
+      </div>
+      <p aria-live="polite">{harborViews[active].description}</p>
+      <div className="nomos-links">
+        <a href="https://nomosorbital.com/console?scene=new-york">Try in Console</a>
+        <a href="https://nomosorbital.com/images/scenes/new-york.tif">GeoTIFF</a>
+      </div>
+    </div>
+    <NomosPhoto photo={result
+      ? { src: "/paper-assets/nomos-reference/new-york.webp", alt: "Satellite image of Lower Manhattan, Brooklyn, and New York Harbor", width: 785, height: 1024, caption }
+      : { src: "/paper-assets/nomos-reference/harbor.webp", alt: "New York City and the surrounding coastline from Sentinel-2C", width: 1350, height: 1372, caption }} />
+  </section>;
 }
 
 export function NomosRecordGallery() {
-  const [enlarged, setEnlarged] = useState(false);
-  const current = recordImages[0];
-  return <div className="nomos-record-gallery" aria-label="Golden Record archive">
-    <figure>
-      <button type="button" className="nomos-record-stage" onClick={() => setEnlarged(true)} aria-label={`Enlarge: ${current.caption}`}>
-        <Image src={current.src} alt={current.alt} width={current.width} height={current.height} sizes="(max-width: 760px) 90vw, 60vw" />
-        <span aria-hidden="true">Enlarge ↗</span>
-      </button>
-      <figcaption aria-live="polite">{current.caption}</figcaption>
-    </figure>
-    {enlarged ? <NomosLightbox images={recordImages} index={0} onBrowse={() => {}} onClose={() => setEnlarged(false)} label="Golden Record reference image" /> : null}
-  </div>;
+  return <NomosPhoto photo={{
+    src: "/paper-assets/nomos-reference/production.webp", alt: "A gloved technician handling two golden phonograph records",
+    caption: "Making the Voyager Golden Record, NASA.", width: 1280, height: 1296
+  }} />;
 }
 
 export function NomosProductPreview() {
-  const [open, setOpen] = useState(false);
-  return <div className="nomos-continuity__image nomos-product-preview">
-    <button type="button" className="nomos-atlas-trigger" onClick={() => setOpen(true)}>
-      <Image src={productImage.src} alt="" width={180} height={112} sizes="180px" />
-      <span>Inspect the network atlas <b aria-hidden="true">↗</b></span>
-    </button>
-    {open ? <NomosLightbox images={[productImage]} index={0} onBrowse={() => {}} onClose={() => setOpen(false)} label="Nomos network atlas" /> : null}
-  </div>;
-}
-
-export function NomosSelectableRows({ items, variant }: { items: string[][]; variant: "workflow" | "product" }) {
-  const [active, setActive] = useState(0);
-  const id = useId();
-  const rowClass = variant === "workflow" ? "nomos-loop" : "nomos-program-row";
-  return <div className={variant === "workflow" ? "nomos-loop-list" : "nomos-program__list"}>
-    {items.map(([title, description], index) => <div className={`${rowClass} nomos-selectable-row${active === index ? " is-active" : ""}`} key={title}>
-      <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-      <div><h3><button type="button" className="nomos-row-trigger" aria-expanded={active === index} aria-controls={`${id}-${index}`} onClick={() => setActive(index)}>{title}<span aria-hidden="true">{active === index ? "−" : "+"}</span></button></h3><p id={`${id}-${index}`} hidden={active !== index}>{description}</p></div>
-    </div>)}
-  </div>;
+  return <NomosPhoto photo={{
+    src: "/paper-assets/nomos-reference/atlas.webp", alt: "The current Nomos console with a globe for choosing an observation area",
+    caption: "The Nomos console, with simulated orbits and reference sites. Globe imagery by NASA Blue Marble, 2004.", width: 1440, height: 940
+  }} />;
 }

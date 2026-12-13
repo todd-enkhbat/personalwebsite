@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useRef, useState } from "react";
+import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
 import imageSizes from "../data/portfolioImageSizes.json";
 import { projectImageCredits, projectImageCrops } from "../data/projectMedia";
 import type { ProjectImage } from "../data/projectStories";
@@ -37,6 +37,7 @@ export function ProjectPhoto({ image, priority }: PhotoProps) {
   const credit = projectImageCredits[image.src];
   const size = (imageSizes as Record<string, Dimensions>)[image.src] ?? { width: 1200, height: 800 };
   const dimensions = projectImageCrops[image.src] ?? size;
+  const ratio = dimensions.width / dimensions.height;
 
   useLayoutEffect(() => {
     if (!enlarged) return;
@@ -59,7 +60,7 @@ export function ProjectPhoto({ image, priority }: PhotoProps) {
   }
 
   return (
-    <figure className="dossier-figure">
+    <figure className="dossier-figure" style={{ "--photo-ratio": ratio } as CSSProperties}>
       <button type="button" className="dossier-photo" onClick={() => setEnlarged(true)} aria-label={`Enlarge: ${image.alt}`} aria-haspopup="dialog">
         <ImageSurface image={image} size={size} priority={priority} />
         <span className="photo-expand" aria-hidden="true">

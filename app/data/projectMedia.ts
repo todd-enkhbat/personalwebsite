@@ -1,6 +1,6 @@
 import type { ProjectStory } from './projectStories';
 
-type ChapterSelection = { label: string; images: string[]; pair?: boolean; omit?: boolean };
+type ChapterSelection = { label: string; images: string[]; pair?: boolean | 'afterLead'; omit?: boolean };
 const media = (...names: string[]) => names.map(name => `/paper-assets/${name}`);
 
 // A project narrative is a selection, not an automatic dump of its archive.
@@ -8,8 +8,8 @@ const media = (...names: string[]) => names.map(name => `/paper-assets/${name}`)
 // chapter is shown here, once per project.
 const selections: Record<string, ChapterSelection[]> = {
   nomos: [
-    { label: 'Network atlas', images: media('nomos-product.png') },
-    { label: 'Provider access', images: [] }
+    { label: 'Satellite imagery', images: media('nomos-reference/console-example.webp') },
+    { label: 'Ground stations', images: [] }
   ],
   trex: [
     { label: 'Spacecraft design', images: media('trex-sat.jpg', 'trex-diagram.jpg') },
@@ -36,11 +36,11 @@ const selections: Record<string, ChapterSelection[]> = {
     { label: 'Grower interviews', images: media('thrive-strata-farm.jpg') },
     { label: 'Local installations', images: media('thrive-product.jpg') }
   ],
-  micc: [{ label: 'Equity research', images: [] }, { label: 'Investor memoranda', images: [] }],
+  micc: [{ label: 'Equity research', images: media('micc-folio.webp') }, { label: 'Investor memoranda', images: [] }],
   hur: [
-    { label: 'The network', images: [] },
+    { label: 'Student programs', images: media('hur-website/science-cafe.webp', 'hur-website/coaching.webp'), pair: true },
     { label: 'The platform', images: [] },
-    { label: 'Student milestones', images: media('hur-fb-01.jpg', 'hur-fb-03.jpg'), pair: true }
+    { label: 'Student stories', images: media('hur-website/nyu.webp', 'hur-website/barnard.webp'), pair: true }
   ],
   cfa: [{ label: 'Modeling K2-18b', images: [] }],
   'trend-mart': [{ label: 'Retail operations', images: media('trend-store.jpg') }, { label: 'Three brands', images: [] }],
@@ -48,8 +48,9 @@ const selections: Record<string, ChapterSelection[]> = {
   'balloon-summit': [{ label: 'Launch & conference', images: media('balloon-summit-poster.jpg') }],
   'starry-tours': [{ label: 'At the telescope', images: media('starry-tours-cosmos.jpg') }],
   kublai: [
+    { label: 'Soyuz 39', images: media('kublai/soyuz-39.webp', 'kublai/soyuz-training.webp', 'kublai/salyut-6.webp'), pair: 'afterLead' },
     { label: 'Eclipse research', images: media('kublai/telescope-monochrome.jpg', 'kublai/telescope-detector.jpg'), pair: true },
-    { label: 'Public astronomy', images: media('kublai/observatory-aerial.jpg') },
+    { label: 'Public astronomy', images: media('kublai/observatory-aerial.jpg', 'kublai/gurragchaa.webp'), pair: true },
     { label: 'Solar images', images: [], omit: true }
   ],
   piano: [{ label: 'Performances', images: [] }]
@@ -65,7 +66,13 @@ export const projectImageCrops: Record<string, { x: number; y: number; width: nu
 // personal project results. Other images are described by their alt text.
 export const projectImageCredits: Record<string, string> = {
   '/paper-assets/trex-sgr-a.jpg': 'Sagittarius A* · EHT Collaboration, CC BY 4.0. The proposed telescope’s target.',
-  '/paper-assets/micc-hero.jpg': 'Financial district · Reference photograph',
+  '/paper-assets/nomos-reference/coast.webp': 'Pacific coast at night, NASA.',
+  '/paper-assets/nomos-reference/console-example.webp': 'Modified Copernicus Sentinel data (2026) via Microsoft Planetary Computer.',
+  '/paper-assets/kublai/solar-eclipse.jpg': 'The solar corona during a total eclipse. Kublai Institute archive.',
+  '/paper-assets/kublai/gurragchaa.webp': 'With Jügderdemidiin Gürragchaa at the institute.',
+  '/paper-assets/kublai/soyuz-39.webp': 'Vladimir Dzhanibekov and Jügderdemidiin Gürragchaa. Soyuz 39 photographs by Roscosmos and TASS, via Spacefacts.',
+  '/paper-assets/kublai/soyuz-training.webp': 'Training for Soyuz 39.',
+  '/paper-assets/kublai/salyut-6.webp': 'Gürragchaa aboard Salyut 6.',
   '/paper-assets/trend-hero.jpg': 'Toy inventory · Reference photograph',
   '/paper-assets/halo/bench-photo.jpg': 'The assembled prototype and its bench electronics.',
   '/paper-assets/cfa-k218b.jpg': 'Artist’s illustration of K2-18b, not an observation.',

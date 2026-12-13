@@ -64,7 +64,7 @@ export const projectContributions: Record<string, {
     scope: "Founder and COO responsibilities covered team building, education-program operations, mentorship, and development of the student community. The current website below shows the wider experience built by the team.",
     deliverables: [
       { title: "A 22-person education operation", description: "A team of educators and staff supported mentorship, research opportunities, and programs connecting students across more than 120 colleges." },
-      { title: "Student programs and outreach", description: "Lectures reached roughly 1,100 students, alongside invited speakers, mentorship activity, and student-led research opportunities. Original community posts document student milestones." }
+      { title: "Student programs and outreach", description: "Lectures reached roughly 1,100 students, alongside invited speakers, mentorship activity, and student-led research opportunities." }
     ]
   },
   cfa: {
@@ -103,10 +103,10 @@ export const projectContributions: Record<string, {
     ]
   },
   kublai: {
-    scope: "The research placement under cosmonaut J. Gurragchaa combined observational research assistance with public planetarium interpretation.",
+    scope: "The research placement with cosmonaut J. Gürragchaa combined observational research assistance with public planetarium interpretation.",
     deliverables: [
-      { title: "Time-series research", description: "Research assistance focused on observations of a penumbral lunar eclipse. Observatory and telescope photographs provide the context for that work." },
-      { title: "Public astronomy", description: "Planetarium commentary explained astronomical objects and events to visitors alongside the research program. Institute solar reference images are identified separately from the eclipse study." }
+      { title: "Time-series research", description: "Research assistance focused on observations of a penumbral lunar eclipse." },
+      { title: "Public astronomy", description: "Planetarium commentary explained astronomical objects and events to visitors alongside the research program." }
     ]
   },
   piano: {

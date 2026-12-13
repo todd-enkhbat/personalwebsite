@@ -1,4 +1,5 @@
 import Image from "next/image";
+import "./home.css";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { etymologies } from "./data/etymologies";
@@ -49,22 +50,25 @@ export default async function MainPage() {
 
   return (
     <HomeIntro><LetterShell>
-      <div className="main-split">
+      <main className="main-split">
         <div className="main-copy">
-          <p className="kicker">Main</p>
           <h1 className="headline-inline">
-            <span>{person.opener}&nbsp;</span>
+            {person.opener}{" "}
             <Link href={person.social.nomos} className="accent-link">
               {person.openerEmphasis}
-            </Link>
-            <span>&nbsp;{person.openerTail}</span>
+            </Link>{person.openerTail}
           </h1>
-          <p className="body-copy" style={{ width: "100%", maxWidth: 720 }}>
-            {linkifyText(`${person.letter} ${person.inspiration}`, linkedReferences)}
+          <p className="body-copy">
+            {linkifyText(person.letter, linkedReferences)}
           </p>
+          <p className="body-copy">{person.business}</p>
           <p className="body-copy">{person.researchInterests}</p>
           <BackgroundDialog>
             <div className="background-markdown">
+              <section>
+                <h3>Influences</h3>
+                <p>{linkifyText("I keep coming back to Brendan McCord’s idea of a philosopher founder, someone in the tradition of Benjamin Franklin.", linkedReferences)}</p>
+              </section>
               {backgroundSections.map(({ heading, body }) => (
                 <section key={heading}>
                   <h3>{heading}</h3>
@@ -75,7 +79,7 @@ export default async function MainPage() {
           </BackgroundDialog>
         </div>
 
-        <div className="portrait-stack" aria-label="Portrait composition">
+        <div className="portrait-stack">
           <div className="portrait-stack__statue">
             <Image
               src="/paper-assets/main-statue.png"
@@ -97,15 +101,13 @@ export default async function MainPage() {
             />
           </div>
         </div>
-      </div>
+      </main>
 
-      <section className="trainings" aria-label="Trainings">
-        <div className="trainings-rule" aria-hidden />
+      <section className="trainings" aria-label="Studies">
         <div className="trainings-columns">
           {trainings.map((column) => (
             <article key={column.id} className="training-column">
               <header className="training-header">
-                <span className="training-accent" aria-hidden />
                 <h2>{column.title}</h2>
               </header>
               <div className="training-body">
@@ -125,8 +127,7 @@ export default async function MainPage() {
               </div>
               {column.id === "philosophy" && (
                 <details className="etymology-list">
-                  <summary>Etymology List <span>{etymologies.length} words</span></summary>
-                  <p className="etymology-list__intro">Words I return to, and the histories they carry. A growing collection.</p>
+                  <summary>Etymologies</summary>
                   <dl>
                     {etymologies.map((entry) => (
                       <div className="etymology-entry" key={entry.word}>
@@ -144,7 +145,7 @@ export default async function MainPage() {
               )}
               {column.id === "physics" && (
                 <Link href="/philosophy-physics" className="training-page-link">
-                  Philosophy/Physics <span aria-hidden="true">↗</span>
+                  Explore the entropy experiments
                 </Link>
               )}
             </article>

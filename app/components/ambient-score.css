@@ -8,3 +8,11 @@
   .ambient-score .ambient-score-toggle { padding: 7px 9px; font-size: 9px; }
   .ambient-score .ambient-score-details { width: 32px; }
 }
+
+/* Keep the idle player clear of the portrait and article text. */
+body:has(.letter-page, .nomos-site) .ambient-score:not(.is-open) {
+  position: relative;
+  width: fit-content;
+  right: auto;
+  margin: 0 max(var(--pad-x), (100vw - var(--max)) / 2 + var(--pad-x)) 0 auto;
+}

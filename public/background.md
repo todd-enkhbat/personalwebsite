@@ -4,7 +4,7 @@ Columbia College, B.A. in progress in Philosophy & Physics (double major); minor
 
 ## Interests
 
-Political philosophy, progress studies, AI and space systems, computational physics, civic tech, and astrophysics.
+Political philosophy, progress studies, AI and space systems, computational physics, civic tech, and astrophysics. I’m also curious about self-replicating robots, machine consciousness, and psi in machines.
 
 ## Previous research
 

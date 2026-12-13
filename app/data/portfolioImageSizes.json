@@ -499,10 +499,6 @@
     "width": 410,
     "height": 190
   },
-  "/paper-assets/orgs/marsa-clean.svg": {
-    "width": 55,
-    "height": 55
-  },
   "/paper-assets/orgs/marsa.png": {
     "width": 61,
     "height": 57
@@ -586,5 +582,125 @@
   "/paper-assets/orgs/y-combinator.svg": {
     "width": 48,
     "height": 48
+  },
+  "/paper-assets/micc-portrait.webp": {
+    "width": 1440,
+    "height": 1920
+  },
+  "/paper-assets/micc-folio.webp": {
+    "width": 1200,
+    "height": 1294
+  },
+  "/paper-assets/kublai/gurragchaa.webp": {
+    "width": 1600,
+    "height": 1464
+  },
+  "/paper-assets/kublai/soyuz-39.webp": {
+    "width": 1600,
+    "height": 1190
+  },
+  "/paper-assets/kublai/soyuz-training.webp": {
+    "width": 1083,
+    "height": 827
+  },
+  "/paper-assets/kublai/salyut-6.webp": {
+    "width": 1088,
+    "height": 800
+  },
+  "/paper-assets/nomos-reference/coast.webp": {
+    "width": 1728,
+    "height": 972
+  },
+  "/paper-assets/nomos-reference/new-york.webp": {
+    "width": 785,
+    "height": 1024
+  },
+  "/paper-assets/nomos-reference/harbor.webp": {
+    "width": 1350,
+    "height": 1372
+  },
+  "/paper-assets/nomos-reference/console-example.webp": {
+    "width": 1800,
+    "height": 984
+  },
+  "/paper-assets/hur-website/platform.webp": {
+    "width": 1440,
+    "height": 940
+  },
+  "/paper-assets/hur-website/essays.webp": {
+    "width": 1800,
+    "height": 1100
+  },
+  "/paper-assets/hur-website/coaching.webp": {
+    "width": 524,
+    "height": 640
+  },
+  "/paper-assets/hur-website/nyu.webp": {
+    "width": 524,
+    "height": 640
+  },
+  "/paper-assets/hur-website/barnard.webp": {
+    "width": 524,
+    "height": 640
+  },
+  "/paper-assets/hur-website/science-cafe.webp": {
+    "width": 638,
+    "height": 850
+  },
+  "/paper-assets/orgs/columbia-engineering.svg": {
+    "width": 150,
+    "height": 32
+  },
+  "/paper-assets/orgs/starcloud.svg": {
+    "width": 171,
+    "height": 24
+  },
+  "/paper-assets/orgs/spaceium.svg": {
+    "width": 174,
+    "height": 28
+  },
+  "/paper-assets/orgs/gru-space.svg": {
+    "width": 116,
+    "height": 42
+  },
+  "/paper-assets/pub-nova-columbia.png": {
+    "width": 1024,
+    "height": 598
+  },
+  "/paper-assets/pub-unread-source.png": {
+    "width": 1024,
+    "height": 586
+  },
+  "/paper-assets/pub-unread-print.png": {
+    "width": 768,
+    "height": 1024
+  },
+  "/paper-assets/pub-deeptech-decoded.png": {
+    "width": 1200,
+    "height": 676
+  },
+  "/paper-assets/pub-1.png": {
+    "width": 1024,
+    "height": 569
+  },
+  "/paper-assets/pub-2.png": {
+    "width": 1024,
+    "height": 790
+  },
+  "/paper-assets/pub-starcloud.webp": {
+    "width": 1280,
+    "height": 720
+  },
+  "/paper-assets/orgs/ondo-space.png": {
+    "width": 347,
+    "height": 123
+  },
+  "/paper-assets/orgs/capital-iq-clear.png": {
+    "width": 330,
+    "height": 116
+  },
+  "/paper-assets/orgs/marsa-seal.png": {
+    "width": 55,
+    "height": 55
   }
 }

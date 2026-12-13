@@ -23,7 +23,7 @@ const shelfLinks = [
 
 export default function FeedingTheMindPage() {
   return (
-    <LetterShell headerMeta={`${person.emails.academic} | ${person.location}, NY`}>
+    <LetterShell>
       <ReadingRoom featured={featured} columbia={columbia} email={person.emails.academic} links={shelfLinks} />
     </LetterShell>
   );

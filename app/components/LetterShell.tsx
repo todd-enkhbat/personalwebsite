@@ -5,27 +5,24 @@ type LetterShellProps = {
   variant?: "letter" | "explorer";
   showHeader?: boolean;
   headerMeta?: string;
-  headerStamp?: string;
 };
 
 export function LetterShell({
   children,
   variant = "letter",
   showHeader = true,
-  headerMeta,
-  headerStamp
+  headerMeta
 }: LetterShellProps) {
   const pageClass =
     variant === "explorer" ? "letter-page letter-page--explorer" : "letter-page";
 
   return (
     <div className={pageClass}>
-      <div className="paper-texture" aria-hidden />
       {variant === "explorer" ? (
         children
       ) : (
         <div className="letter-sheet">
-          {showHeader ? <SiteHeader meta={headerMeta} stamp={headerStamp} /> : null}
+          {showHeader ? <SiteHeader meta={headerMeta} /> : null}
           {children}
         </div>
       )}

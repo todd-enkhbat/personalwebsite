@@ -28,17 +28,13 @@ function ProjectSequence({ sequence, Heading }: { sequence: NonNullable<ProjectS
   </div>;
 }
 
-function ProjectWebsiteTour({ website, Heading }: { website: NonNullable<ProjectStory['website']>; Heading: "h3" | "h4" }) {
+function ProjectWebsiteTour({ website }: { website: NonNullable<ProjectStory['website']> }) {
   const [active, setActive] = useState(0);
   const panel = useId();
   const views = website.views;
   if (!views?.length) return null;
   const view = views[active];
   return <div className="dossier-website-tour">
-    <div className="website-tour-header">
-      <Heading>The {website.label} platform</Heading>
-      <a href={view.href} target="_blank" rel="noopener noreferrer">Explore live ↗</a>
-    </div>
     <div className="website-tour-controls" role="group" aria-label={`Choose a ${website.label} website view`}>
       {views.map((item, index) => (
         <button type="button" key={item.title} aria-pressed={index === active} aria-controls={panel} onClick={() => setActive(index)}>
@@ -48,7 +44,7 @@ function ProjectWebsiteTour({ website, Heading }: { website: NonNullable<Project
     </div>
     <div id={panel}>
       <ProjectPhoto key={view.image.src} image={view.image} />
-      <p className="website-tour-description" aria-live="polite">{view.description}</p>
+      <p className="website-tour-description" aria-live="polite">{view.description} <a href={view.href} target="_blank" rel="noopener noreferrer">Visit {website.label}</a></p>
     </div>
   </div>;
 }
@@ -84,7 +80,6 @@ function numberOf(index: number) {
 // dialog scrolls instead. In either case the column and the story share a scrollbar.
 function useChapterIndex() {
   const article = useRef<HTMLElement>(null);
-  const progress = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -103,7 +98,6 @@ function useChapterIndex() {
         if (section.getBoundingClientRect().top < height * 0.3) current = i;
       });
       setActive(fraction >= 0.998 ? sections.length - 1 : current);
-      if (progress.current) progress.current.style.transform = `scaleX(${fraction})`;
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(measure);
@@ -136,7 +130,7 @@ function useChapterIndex() {
     if (!animate) target.focus({ preventScroll: true });
   }
 
-  return { article, progress, active, jump };
+  return { article, active, jump };
 }
 
 function ProjectCover({ story }: { story: ProjectStory }) {
@@ -179,13 +173,13 @@ function ProjectNotes({ story }: { story: ProjectStory }) {
 }
 
 export function ProjectDossier({ story, order = projectOrder, onClose, onChange }: ReaderProps) {
-  const { article, progress, active, jump } = useChapterIndex();
+  const { article, active, jump } = useChapterIndex();
   const index = order.indexOf(story.id);
   const previous = projectStories[order[(index + order.length - 1) % order.length]];
   const next = projectStories[order[(index + 1) % order.length]];
   const exhibit = projectExhibits[story.id];
   const chapters = projectChapters(story);
-  const contents = ["Overview", ...chapters.map(item => item.label), "Project notes"];
+  const contents = ["Overview", ...chapters.map(item => item.label), "Details"];
   const Heading = onClose ? "h2" : "h1";
   const ChapterHeading = onClose ? "h3" : "h2";
   const Subheading = onClose ? "h4" : "h3";
@@ -214,7 +208,7 @@ export function ProjectDossier({ story, order = projectOrder, onClose, onChange 
             <span>{contents[active]}</span>
             <svg viewBox="0 0 14 8" aria-hidden="true"><path d="m1 1 6 6 6-6" /></svg>
             <select aria-label="Jump to chapter" value={active} onChange={event => jump(Number(event.target.value))}>
-              {contents.map((title, i) => <option key={title} value={i}>{numberOf(i)} · {title}</option>)}
+              {contents.map((title, i) => <option key={title} value={i}>{title}</option>)}
             </select>
           </label>
           {onClose ? (
@@ -222,7 +216,6 @@ export function ProjectDossier({ story, order = projectOrder, onClose, onChange 
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20 20 4" /></svg>
             </button>
           ) : <Link href="/work" className="reader-close"><Arrow back /> Portfolio</Link>}
-          <span ref={progress} className="reader-progress" aria-hidden="true" />
         </div>
         <div className="reader-identity">
           <div className="dossier-title">
@@ -238,7 +231,7 @@ export function ProjectDossier({ story, order = projectOrder, onClose, onChange 
         <nav className="reader-contents" aria-label="Chapters">
           {contents.map((title, i) => (
             <button key={title} aria-current={active === i ? "location" : undefined} onClick={event => jump(i, event.detail > 0)}>
-              <span>{numberOf(i)}</span>{title}
+              {title}
               <Arrow />
             </button>
           ))}
@@ -291,16 +284,16 @@ export function ProjectDossier({ story, order = projectOrder, onClose, onChange 
                 <ChapterHeading>{chapter.title}</ChapterHeading>
                 <p>{chapter.paragraphs[0]}</p>
               </div>
-              {first && !pair && <ProjectPhoto image={first} />}
+              {first && pair !== true && <ProjectPhoto image={first} />}
               {chapter.paragraphs.length > 1 && (
                 <div className="reader-text">
                   {chapter.paragraphs.slice(1).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                 </div>
               )}
               {pair ? <div className="reader-pair">
-                {images.map(image => <ProjectPhoto key={image.src} image={image} />)}
+                {(pair === true ? images : rest).map(image => <ProjectPhoto key={image.src} image={image} />)}
               </div> : rest.map(image => <ProjectPhoto key={image.src} image={image} />)}
-              {story.id === "hur" && chapterIndex === 1 && story.website && <ProjectWebsiteTour website={story.website} Heading={Subheading} />}
+              {story.id === "hur" && chapterIndex === 1 && story.website && <ProjectWebsiteTour website={story.website} />}
               {story.id === "ondo" && chapterIndex === 1 && <LaunchFilm />}
               {proposal && chapterIndex === 1 && <ProjectDocument href={proposal.href} />}
               {i === 0 && story.sequence && <ProjectSequence sequence={story.sequence} Heading={Subheading} />}
@@ -310,13 +303,14 @@ export function ProjectDossier({ story, order = projectOrder, onClose, onChange 
 
         <section data-chapter="" tabIndex={-1} className="reader-chapter">
           <div className="reader-text">
-            <ChapterHeading>Project notes</ChapterHeading>
+            <ChapterHeading>Details</ChapterHeading>
             <ProjectNotes story={story} />
             {onClose && <Link className="reader-permalink" href={projectPath(story.id)} prefetch={false}>Open project page ↗</Link>}
           </div>
         </section>
         <Link className="reader-next" href={projectPath(next.id)} prefetch={false} onNavigate={navigate(next.id)}>
-          <Image src={`/paper-assets/${projectExhibits[next.id].hero}`} alt="" width={144} height={108} sizes="120px" />
+          <Image src={`/paper-assets/${projectExhibits[next.id].hero}`} alt="" width={144} height={108} sizes="120px"
+            style={{ objectPosition: projectExhibits[next.id].position }} />
           <span><small>Next project</small>{next.shortTitle || next.title}</span>
           <Arrow />
         </Link>

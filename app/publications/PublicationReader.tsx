@@ -1,7 +1,8 @@
 import { motion, useIsPresent, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
-import type { PublicationFigure, PublicationPiece } from "../data/content";
+import imageSizes from "../data/portfolioImageSizes.json";
+import { deeptechGuests, type PublicationFigure, type PublicationPiece } from "../data/content";
 import { resolvePublicationEmbed, type PublicationMediaEmbed } from "../lib/publicationEmbed";
 import { dateline } from "./archive";
 import { PublicationSource } from "./PublicationSource";
@@ -10,16 +11,16 @@ import "./reader.css";
 function Photo({ image, caption }: PublicationFigure) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [enlarged, setEnlarged] = useState(false);
-  return <figure className="press-photo">
+  const size = (imageSizes as Record<string, { width: number; height: number }>)[image] ?? { width: 1200, height: 800 };
+  return <figure className="press-photo" style={{ flexGrow: size.width / size.height }}>
     <button type="button" onClick={() => { setEnlarged(true); dialog.current?.showModal(); }}
       aria-label={`Enlarge image: ${caption}`} aria-haspopup="dialog">
-      <Image src={image} alt={caption} fill sizes="(max-width: 760px) 97vw, 560px" />
-      <span aria-hidden="true">+</span>
+      <Image src={image} alt={caption} {...size} sizes="(max-width: 760px) 94vw, 560px" />
     </button>
     <figcaption>{caption}</figcaption>
     <dialog ref={dialog} className="press-zoom" aria-label={caption} onClose={() => setEnlarged(false)}
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
-      <button type="button" onClick={() => dialog.current?.close()} aria-label="Close enlarged image">Close ×</button>
+      <button type="button" onClick={() => dialog.current?.close()} aria-label="Close enlarged image">Close</button>
       {enlarged && <Image src={image} alt={caption} fill sizes="95vw" quality={95} />}
     </dialog>
   </figure>;
@@ -49,7 +50,6 @@ function Recording({ piece, embed }: { piece: PublicationPiece; embed: Publicati
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" /><path d="M20 15l13 9-13 9z" /></svg>
       </button>
     )}
-    <figcaption>{title}</figcaption>
   </figure>;
 }
 
@@ -59,9 +59,34 @@ function ArticleMedia({ piece }: { piece: PublicationPiece }) {
   return <Photo image={piece.image} caption={piece.imageCaption ?? piece.summary} />;
 }
 
+// Profiles link to the interviewees. The batch mark refers to the guests’ companies.
+const guests = [
+  { name: "Philip Johnston", company: "Starcloud", logo: "starcloud", slug: "philip-johnston" },
+  { name: "Ashi Dissanayake", company: "Spaceium", logo: "spaceium", slug: "ashi-dissanayake" },
+  { name: "Skyler Chan", company: "GRU Space", logo: "gru-space", slug: "skyler-chan" }
+];
+
+function DeeptechGuests() {
+  return <section className="press-guests" aria-label="Deeptech Decoded guests">
+    <div className="press-guest-count">
+      <a href="https://deeptech-decoded.com/guests" target="_blank" rel="noopener noreferrer">{deeptechGuests.total} guests</a>
+      <span><Image src="/paper-assets/orgs/y-combinator.svg" width={23} height={23} alt="" />
+        {deeptechGuests.yc} guests from Y Combinator batches
+      </span>
+    </div>
+    <div className="press-guest-logos">
+      {guests.map(guest => <a key={guest.slug} href={`https://deeptech-decoded.com/guests/${guest.slug}`} target="_blank" rel="noopener noreferrer">
+        <Image src={`/paper-assets/orgs/${guest.logo}.svg`} width={154} height={36} alt={guest.company} />
+        <span>{guest.name}</span>
+      </a>)}
+    </div>
+  </section>;
+}
+
 function Reading({ piece }: { piece: PublicationPiece }) {
   return <article className="press-reading" data-piece={piece.id}>
     <header>
+      {piece.id === "johnathan-bi" && <Image className="press-library" src="/paper-assets/reading-collage/lamplit-shelves.jpg" fill sizes="(max-width: 760px) 100vw, 1120px" alt="" priority />}
       <h2 id="press-title">{piece.title}</h2>
       <div className="press-byline">
         <p>{piece.venue} <span>·</span> <time dateTime={piece.date}>{dateline(piece)}</time></p>
@@ -80,12 +105,13 @@ function Reading({ piece }: { piece: PublicationPiece }) {
         {piece.audience.map(stat => `${stat.value} ${stat.label}`).join("  ·  ")}
       </p>}
       {(piece.href || piece.relatedLinks) && <div className="press-sources">
-        {piece.href && <a href={piece.href} target="_blank" rel="noopener noreferrer">{piece.linkLabel} ↗</a>}
+        {piece.href && <a href={piece.href} target="_blank" rel="noopener noreferrer">{piece.linkLabel}</a>}
         {piece.relatedLinks?.map(link => (
-          <a href={link.href} key={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>
+          <a href={link.href} key={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
         ))}
       </div>}
     </div>
+    {piece.id === "deeptech-decoded" && <DeeptechGuests />}
     {piece.figures && <div className="press-figures">
       {piece.figures.map(figure => <Photo key={figure.image} {...figure} />)}
     </div>}
@@ -134,7 +160,7 @@ export function PublicationReader({ pieces, index, onChange, onClose }: ReaderPr
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M3 17L17 3" /></svg>
         Archive
       </button>
-      <span aria-live="polite" aria-atomic="true"><span className="sr-only">{piece.title}, </span>{piece.format}</span>
+      <span className="sr-only" aria-live="polite" aria-atomic="true">{piece.title}</span>
       {pieces.length > 1 && <div>
         <button type="button" aria-label="Previous entry" onClick={() => onChange(pieces[(index + pieces.length - 1) % pieces.length].id)}>←</button>
         <span>{index + 1} / {pieces.length}</span>

@@ -4,7 +4,7 @@ import { projectStories } from "../data/projectStories";
 
 export function CaseStudy({ id }: { id: string }) {
   return (
-    <LetterShell headerStamp="portfolio">
+    <LetterShell>
       <main className="portfolio-project-page">
         <ProjectDossier story={projectStories[id]} />
       </main>

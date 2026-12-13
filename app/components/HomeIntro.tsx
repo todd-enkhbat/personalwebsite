@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { readingPhotoRows } from "../data/readingPhotos";
 
@@ -9,13 +10,15 @@ const ease = [0.76, 0, 0.24, 1] as const;
 
 export function HomeIntro({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<"checking" | "playing" | "revealing" | "done">("checking");
+  const started = useRef(false);
   useEffect(() => {
     let seen = false;
     try { seen = sessionStorage.getItem(sessionKey) === "seen"; } catch { /* Storage is optional. */ }
-    if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if ((seen && !started.current) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setPhase("done");
       return;
     }
+    started.current = true;
     try { sessionStorage.setItem(sessionKey, "seen"); } catch { /* Continue without persistence. */ }
     setPhase("playing");
     const timer = window.setTimeout(() => setPhase("revealing"), 2600);
@@ -45,7 +48,7 @@ export function HomeIntro({ children }: { children: ReactNode }) {
       <motion.div className="home-intro__photos" initial={{ scale: 1.1 }} animate={{ scale: phase === "revealing" ? 1.18 : 1 }} transition={{ duration: phase === "revealing" ? 1.05 : 2.6, ease }} aria-hidden="true">
         {readingPhotoRows.map((row, index) => <motion.div key={index} className="home-intro__row"
           initial={{ x: index === 1 ? -60 : 60, opacity: 0.65 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 1.5, delay: index * 0.12, ease }}>
-          {row.slice(0, 6).map(photo => <img key={photo.src} src={photo.src} alt="" width={photo.width} height={photo.height} loading="eager" decoding="async" />)}
+          {row.slice(0, 6).map(photo => <Image unoptimized key={photo.src} src={photo.src} alt="" width={photo.width} height={photo.height} loading="eager" decoding="async" />)}
         </motion.div>)}
       </motion.div>
       <div className="home-intro__shade" />

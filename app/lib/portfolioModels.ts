@@ -223,7 +223,7 @@ function bolt(parent:THREE.Group,p:number[],r=.025,material:THREE.Material=alloy
 function refineHardware(model:BuiltModel,kind:ModelKind) {
   const group=model.parts[0].group,metal=alloy(),black=dark();
   if(kind==='satellite'){
-    faceLabel(group,'T–REX',.55,.18,[0,-.55,.582],[], '#c8ad6b');
+    faceLabel(group,'T-REX',.55,.18,[0,-.55,.582],[], '#c8ad6b');
     for(const x of [-.48,.48])for(const y of [-1.05,.08]){const b=bolt(group,[x,y,.59],.028,metal);b.rotation.x=Math.PI/2;}
     cable(group,[[.58,-1,.4],[.75,-.75,.5],[.72,-.1,.4],[.4,.2,.1]],.018,black);
     for(const x of [-.58,.58])box(group,[.018,.92,.015],[x,-.5,.586],black);
@@ -319,7 +319,7 @@ function artifact(kind:ModelKind):BuiltModel {
     const visor=mesh(new THREE.SphereGeometry(.677,80,48,-Math.PI*.34,Math.PI*.68,Math.PI*.24,Math.PI*.48),new THREE.MeshPhysicalMaterial({color:'#b47e28',metalness:1,roughness:.09,clearcoat:1}));visor.rotation.y=Math.PI/2;visor.position.y=.57;body.add(visor);
     ring(body,.52,.065,.01,metal);ring(body,.5,.035,-.08,black);
     for(const x of [-.51,.51]){const hinge=mesh(new THREE.CylinderGeometry(.13,.13,.09,32),metal,[x,.57,0]);hinge.rotation.z=Math.PI/2;body.add(hinge);}
-    box(body,[.47,.2,.055],[0,-.32,.11],black);faceLabel(body,'MARS–V',.38,.12,[0,-.3,.142],[],'#243137','#e3e4dc');
+    box(body,[.47,.2,.055],[0,-.32,.11],black);faceLabel(body,'MARS-V',.38,.12,[0,-.3,.142],[],'#243137','#e3e4dc');
     for(const x of [-.27,.27]){const port=mesh(new THREE.CylinderGeometry(.065,.065,.11,32),metal,[x,-.55,.13]);port.rotation.x=Math.PI/2;body.add(port);cable(body,[[x,-.55,.2],[x*1.6,-.65,.3],[x*1.8,-.3,-.2],[x*.7,-.1,-.61]],.024,brass);}
     for(let y=-.62;y<-.1;y+=.095)box(body,[.52,.014,.012],[0,y,-.72],metal);
     for(const x of [-.28,.28])box(body,[.07,.7,.025],[x,-.37,.09],new THREE.MeshStandardMaterial({color:'#9d4a2e',roughness:.9}));

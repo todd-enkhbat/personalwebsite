@@ -96,7 +96,6 @@ function BookInspector({ book, note, onNote, email, onClose }: {
       <div className="book-inspector-layout">
         <button className="book-inspector-close" type="button" onClick={returnBook} disabled={closing} aria-label="Return book to shelf">×</button>
         <div className="book-inspector-display">
-          <p className="book-inspector-eyebrow">On the reading table</p>
           <div className="book-inspector-stage reading-book-turntable" role="group" tabIndex={0}
             aria-label="3D book. Drag to rotate, or use the arrow keys."
             {...events}>
@@ -114,7 +113,6 @@ function BookInspector({ book, note, onNote, email, onClose }: {
           </div>
         </div>
         <div className="book-inspector-copy">
-          <span className="kicker">Currently reading</span>
           <h2 id="book-inspector-title">{book.title}</h2>
           <p className="book-inspector-author">{book.author}</p>
           <div className="reading-conversation-form">
@@ -161,26 +159,17 @@ export function ReadingRoom({ featured, columbia, email, links }: ReadingRoomPro
   return (
     <main className="reading-room">
       <header className="reading-intro">
-        <div>
-          <p className="kicker">Feeding the mind</p>
-          <h1>Currently<br />reading.</h1>
-        </div>
+        <h1 id="reading-current-title">Currently reading</h1>
         <div className="reading-commentary">
-          <p>What would it take to build political institutions beyond Earth? Why does time seem to run in just one direction? Those questions sit side by side on my desk right now. Below are the books I’m reading, my longer list from Worldview and the texts from Columbia’s Contemporary Civilization courses.</p>
+          <p>What would it take to build political institutions beyond Earth? Why does time seem to run in just one direction? These are the questions behind the books on my desk.</p>
         </div>
       </header>
 
       <section className="reading-feature" aria-labelledby="reading-current-title">
-        <div className="reading-feature-heading">
-          <h2 id="reading-current-title">Currently reading</h2>
-          <span><span className="reading-hint-desktop">Pick up a book to open it</span><span className="reading-hint-mobile">Tap to open</span> ↗</span>
-        </div>
-
         <div className="reading-feature-stage">
           <div className="reading-feature-books">
-            {featured.map((book, index) => (
+            {featured.map((book) => (
               <div className="reading-feature-slot" key={book.id}>
-                <span className="reading-feature-number">0{index + 1}</span>
                 <BookVolume
                   book={book}
                   active={book.id === selected.id}

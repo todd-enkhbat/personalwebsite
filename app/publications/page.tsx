@@ -19,7 +19,7 @@ function ArchiveControls({ archive, count, update }: {
     <header className="publications-header">
       <h1>Publications <i>&amp; lectures</i></h1>
       <div className="press-arrange">
-        <span className="press-count" role="status">{count} {count === 1 ? "entry" : "entries"}</span>
+        <span className="sr-only" role="status">{count} {count === 1 ? "entry" : "entries"}</span>
         <label>
           <select aria-label="Filter by year" value={archive.year} onChange={event => update({ year: event.target.value })}>
             <option value="">All years</option>
@@ -105,7 +105,7 @@ export default function PublicationsPage() {
     }
   }
 
-  return <LetterShell headerStamp="publications">
+  return <LetterShell>
     <main className="publications-page">
       <ArchiveControls archive={archive} count={visible.length} update={update} />
       {visible.length ? (
@@ -131,7 +131,6 @@ export default function PublicationsPage() {
                 <div className="press-meta">
                   <PublicationSource venue={piece.venue} />
                   <span className="press-dateline">
-                    {piece.format}
                     <time dateTime={piece.date}>{dateline(piece)}</time>
                   </span>
                 </div>

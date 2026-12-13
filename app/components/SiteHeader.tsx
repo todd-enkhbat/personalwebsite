@@ -9,28 +9,14 @@ type SiteHeaderProps = {
   showLogo?: boolean;
   variant?: "letter" | "compact";
   meta?: string;
-  stamp?: string;
 };
-
-function stampFromPath(pathname: string): string {
-  const match = nav.find((item) =>
-    item.href === "/"
-      ? pathname === "/"
-      : pathname === item.href || pathname.startsWith(`${item.href}/`)
-  );
-  return (match?.label ?? "Main").toLowerCase();
-}
 
 export function SiteHeader({
   showLogo = true,
   variant = "letter",
-  meta,
-  stamp
+  meta
 }: SiteHeaderProps) {
   const pathname = usePathname();
-  const metaLine = meta ?? `${person.emails.academic} | New York, NY`;
-  const stampLabel = stamp ?? stampFromPath(pathname);
-
   return (
     <>
       {variant === "letter" ? (
@@ -39,7 +25,6 @@ export function SiteHeader({
             <Link href="/" className="brand-name">
               {person.name}
             </Link>
-            <span className="brand-meta">{metaLine}</span>
           </div>
           {showLogo ? (
             <Link href="/" className="letterhead-crest" aria-label="Home">
@@ -56,27 +41,33 @@ export function SiteHeader({
           ) : (
             <span className="letterhead-crest letterhead-crest--empty" aria-hidden />
           )}
-          <p className="letterhead-stamp">{stampLabel}</p>
+          <div className="brand-meta">
+            {meta ?? <><a href={`mailto:${person.emails.academic}`}>{person.emails.academic}</a><span>{person.location}, NY</span></>}
+          </div>
         </div>
       ) : null}
 
       <nav className="site-nav" aria-label="Primary">
-        {nav.map((item) => {
-          const current =
-            item.href === "/"
-              ? pathname === "/"
-              : pathname === item.href || pathname.startsWith(`${item.href}/`);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={current ? "page" : undefined}
-              className={current ? "is-active" : undefined}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
+        {[nav.slice(0, 4), nav.slice(4)].map(group => (
+          <div key={group[0].href}>
+            {group.map((item) => {
+              const current =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={current ? "page" : undefined}
+                  className={current ? "is-active" : undefined}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+        ))}
       </nav>
     </>
   );

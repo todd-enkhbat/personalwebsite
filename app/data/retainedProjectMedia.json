@@ -83,8 +83,8 @@
   "trend-mart": [
     {
       "src": "/paper-assets/trend-hero.jpg",
-      "caption": "Toy inventory \u2014 retail reference photograph",
-      "alt": "Toy inventory \u2014 retail reference photograph"
+      "caption": "Toy inventory, retail reference photograph",
+      "alt": "Toy inventory, retail reference photograph"
     },
     {
       "src": "/paper-assets/trend-retail.jpg",
@@ -110,8 +110,8 @@
   "micc": [
     {
       "src": "/paper-assets/micc-hero.jpg",
-      "caption": "Financial district architecture \u2014 capital-markets reference photograph",
-      "alt": "Financial district architecture \u2014 capital-markets reference photograph"
+      "caption": "Financial district architecture, capital-markets reference photograph",
+      "alt": "Financial district architecture, capital-markets reference photograph"
     },
     {
       "src": "/paper-assets/micc-trading.jpg",

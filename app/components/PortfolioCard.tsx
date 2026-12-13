@@ -26,15 +26,14 @@ export function PortfolioCard({ story, onOpen, index }: { story: ProjectStory; o
               style={{ objectPosition: exhibit.position || "center" }} />
             {exhibit.heroCredit && <span className="exhibit-image-credit">{exhibit.heroCredit}</span>}
           </span>
-          {story.id !== "halo" && <span className="exhibit-artifact" aria-hidden="true">
+          {exhibit.artifact && <span className="exhibit-artifact" aria-hidden="true">
             <Image quality={90} src={modelPreviewAssets[exhibit.artifact]} alt="" width={768} height={768}
               sizes="(max-width: 540px) 60vw, (max-width: 980px) 30vw, 230px" />
           </span>}
         </span>
         <span className="exhibit-heading">
-          <OrganizationMarks marks={exhibit.marks} />
+          {exhibit.marks.length > 0 && <OrganizationMarks marks={exhibit.marks} />}
           {story.id === "cfa" ? "Exoplanet research" : story.shortTitle || story.title}
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13" /></svg>
         </span>
         <span className="exhibit-description">{exhibit.description}</span>
         <span className="exhibit-meta">

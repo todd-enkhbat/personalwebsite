@@ -1,48 +1,90 @@
-/* Additions to the existing Nomos composition. The hero and section skins stay intact. */
-.nomos-hero__product { align-self:flex-start; padding:10px 0; color:#fff; font-size:13px; text-decoration:underline; text-underline-offset:5px; }
-.nomos-site :is(button,a,summary):focus-visible { outline:2px solid var(--nomos-blue); outline-offset:5px; }
-.nomos-site :is(button,a) { touch-action:manipulation; }
-.nomos-site :is(section,footer) { scroll-margin-top:20px; }
-.nomos-selectable-row > div { min-width:0; flex:1; }
-.nomos-row-trigger { display:flex; justify-content:space-between; align-items:center; gap:24px; width:100%; min-height:44px; padding:0; border:0; background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer; }
-.nomos-row-trigger > span { flex-shrink:0; padding-inline:5px; color:#c7c7c7; font-size:18px; }
-.nomos-selectable-row:has(.nomos-row-trigger:hover) { color:#fff; }
-.nomos-selectable-row p { max-width:470px; }
-.nomos-selectable-row p[hidden] { display:none; }
-.nomos-product-preview { position:relative; }
-.nomos-continuity__intro { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(32px,5vw,72px); align-items:center; }
-.nomos-continuity__photo { display:block; width:100%; height:auto; }
-@media(max-width:900px) { .nomos-continuity__intro { grid-template-columns:1fr; } }
-.nomos-atlas-trigger { position:absolute; right:18px; bottom:18px; display:grid; grid-template-columns:100px 1fr; align-items:center; gap:15px; max-width:calc(100% - 36px); padding:7px 14px 7px 7px; border:1px solid #ffffff75; background:#111e; color:#fff; font:12px/1.5 Arial,Helvetica,sans-serif; text-align:left; cursor:pointer; }
-.nomos-atlas-trigger img { width:100px; height:64px; object-fit:cover; object-position:top; }
-.nomos-atlas-trigger b { margin-left:8px; font-weight:400; }
-.nomos-atlas-trigger:hover { background:#202020; }
-.nomos-lineage { padding-top:56px; margin-top:64px; border-top:1px solid #b7b7b7; display:grid; grid-template-columns:minmax(0,1.45fr) minmax(250px,1fr); gap:clamp(30px,5vw,72px); align-items:start; scroll-margin-top:36px; }
-.nomos-lineage__copy { max-width:440px; }
-.nomos-lineage__copy h3 { font-size:clamp(27px,3vw,39px); font-weight:500; letter-spacing:-.035em; line-height:1.13; text-wrap:balance; }
-.nomos-lineage__copy p:not(.nomos-label) { margin-top:20px; font-size:16px; line-height:1.7; color:#333; }
-.nomos-lineage__copy .nomos-lineage__credit { margin-top:28px!important; font-size:12px!important; line-height:1.7; color:#555!important; }
-.nomos-lineage__credit a { color:#2449c2; text-decoration:underline; text-underline-offset:4px; }
-.nomos-record-gallery { min-width:0; }
-.nomos-record-gallery figure { margin:0; }
-.nomos-record-stage { position:relative; display:block; width:100%; overflow:hidden; padding:0; border:0; background:transparent; cursor:zoom-in; }
-.nomos-record-stage img { display:block; width:100%; height:auto; }
-.nomos-record-stage > span { position:absolute; bottom:12px; right:12px; padding:8px 12px; background:#111e; color:#fff; font:11px/1.4 var(--font-mono); }
-.nomos-record-gallery figcaption { margin-top:13px; min-height:3em; color:#4a4a4a; font:12px/1.6 Arial,Helvetica,sans-serif; }
-.nomos-record-controls { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-top:17px; }
-.nomos-record-thumbnails { display:flex; gap:8px; }
-.nomos-record-thumbnails button { display:block; padding:3px; width:61px; height:51px; border:1px solid transparent; background:transparent; cursor:pointer; opacity:.65; }
-.nomos-record-thumbnails button[aria-pressed=true],.nomos-record-thumbnails button:hover { border-color:var(--nomos-ink); opacity:1; }
-.nomos-record-thumbnails img { width:100%; height:100%; object-fit:cover; }
-.nomos-photo-pagination { display:flex; gap:10px; justify-content:center; align-items:center; font:11px/1.5 var(--font-mono); }
-.nomos-photo-pagination button { min-width:44px; min-height:44px; padding:8px 12px; border:1px solid currentColor; color:inherit; background:transparent; cursor:pointer; }
-.nomos-photo-pagination button:hover { background:#8882; }
-.nomos-photo-lightbox { width:fit-content; max-width:96vw; max-height:96dvh; padding:64px 0 24px; border:0; background:#111; color:#fff; overscroll-behavior:contain; }
-.nomos-photo-lightbox::backdrop { background:#080808e8; }
-.nomos-photo-lightbox figure { margin:0; }
-.nomos-photo-lightbox img { display:block; width:100%; height:auto; margin:0; }
-.nomos-photo-lightbox figcaption { margin:18px auto; max-width:800px; text-align:center; color:#ddd; font:14px/1.6 Arial,Helvetica,sans-serif; }
-.nomos-photo-close { position:absolute; right:16px; top:12px; min-height:44px; padding:10px 16px; color:#fff; background:transparent; border:1px solid #777; font:12px/1.5 Arial,Helvetica,sans-serif; cursor:pointer; }
-@media(prefers-reduced-motion:no-preference) { .nomos-record-stage img { animation:nomos-reference-in 180ms ease-out; } @keyframes nomos-reference-in { from { opacity:.55; } to { opacity:1; } } }
-@media(max-width:900px) { .nomos-lineage { grid-template-columns:1fr; gap:30px; }.nomos-lineage__copy { max-width:670px; }.nomos-lineage__copy { grid-row:1; } }
-@media(max-width:640px) { .nomos-lineage { margin-top:44px; padding-top:36px; }.nomos-record-thumbnails { gap:5px; }.nomos-record-thumbnails button { width:52px; height:48px; }.nomos-atlas-trigger { right:12px; bottom:12px; max-width:calc(100% - 24px); grid-template-columns:78px 1fr; gap:10px; font-size:11px; }.nomos-atlas-trigger img { width:78px; height:51px; } }
+.nomos-site {
+  --edge: max(5vw, (100vw - 1450px) / 2);
+  background: #f8f8f2;
+  color: #0a192c;
+  font: 400 clamp(17px, 1.35vw, 21px)/1.5 var(--font-ui);
+}
+.nomos-site :is(h1,h2) {
+  font-weight: 400;
+  font-size: clamp(38px, 4.6vw, 80px);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.nomos-site p { max-width: 54ch; margin-top: 22px; text-wrap: pretty; }
+.nomos-site :is(button,a,summary) { touch-action: manipulation; }
+.nomos-site :is(button,a,summary):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.nomos-hero {
+  background: #020910;
+  color: #fffcf4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: min(94svh, 1060px);
+  gap: 180px;
+  position: relative;
+  isolation: isolate;
+  padding: 16px var(--edge) clamp(80px, 11svh, 130px);
+}
+.nomos-hero .project-film, .nomos-hero .film-frame, .nomos-hero .film-frame::after, .nomos-hero .film-frame :is(video,img) {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover;
+}
+.nomos-hero .project-film { z-index: -1; }
+.nomos-hero .film-frame::after {
+  content: ""; pointer-events: none;
+  background: linear-gradient(0deg, #010811ed, #02091380 39%, transparent 67%, #01050c88);
+}
+.nomos-hero .film-frame button {
+  display: grid; place-items: center; width: 44px; height: 44px; position: absolute;
+  bottom: 16px; right: var(--edge); color: white; z-index: 1;
+}
+.nomos-hero .film-frame .film-expand { right: calc(var(--edge) + 44px); }
+.nomos-hero .film-toggle svg { width: 16px; fill: currentColor; }
+.nomos-hero .film-expand svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.nomos-hero .project-film figcaption { position: absolute; bottom: 0; padding-inline: var(--edge); font-size: 12px; }
+.nomos-credit { position: absolute; bottom: 28px; right: calc(var(--edge) + 100px); font: 12px/1.5 var(--font-ui); }
+.nomos-nav, .nomos-links, .nomos-stages { display: flex; flex-wrap: wrap; align-items: center; gap: 4px clamp(16px, 2.6vw, 36px); font: 15px/1.3 var(--font-ui); }
+.nomos-site a, .nomos-stages button { min-height: 44px; display: inline-flex; align-items: center; }
+.nomos-nav a:first-child { margin-right: auto; font: 500 24px/1.2 var(--font); }
+.nomos-hero-copy h1 { display: flex; align-items: center; gap: .25em; font-size: clamp(36px, 7.4vw, 118px); }
+.nomos-hero-copy h1 img { width: .9em; height: auto; }
+.nomos-hero-copy p { max-width: 42ch; font-size: clamp(20px, 2.1vw, 34px); line-height: 1.28; }
+.nomos-links { margin-top: 24px; }
+.nomos-links a { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.nomos-band { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 6vw; padding: clamp(56px, 6vw, 104px) var(--edge); }
+.nomos-band > * { min-width: 0; }
+.nomos-photo { margin: 0; }
+.nomos-photo > button { display: block; cursor: zoom-in; width: 100%; }
+.nomos-photo img { display: block; height: auto; width: 100%; }
+.nomos-photo figcaption { margin-top: 12px; font: 13px/1.45 var(--font-ui); }
+.nomos-harbor h2 em { display: block; color: #1d527b; font-style: normal; }
+.nomos-harbor .nomos-photo > button { margin: auto; aspect-ratio: 1; }
+.nomos-harbor .nomos-photo > button img { height: 100%; object-fit: cover; }
+.nomos-stages { margin-top: 32px; border-bottom: 1px solid #16284255; }
+.nomos-stages button { border-bottom: 2px solid transparent; }
+.nomos-stages button[aria-pressed=true] { border-color: currentColor; color: #1d527b; }
+.nomos-infrastructure { background: #071628; color: #f6f6ef; grid-template-columns: .88fr 1.12fr; }
+.nomos-infrastructure details { border-top: 1px solid #fff4; }
+.nomos-infrastructure details:first-child { margin-top: 40px; }
+.nomos-infrastructure summary { padding-block: 14px; font-size: 1.12em; }
+.nomos-infrastructure details p { margin: 0 0 24px; font-size: .92em; color: #d2d9e1; }
+.nomos-history { grid-template-columns: .86fr 1.14fr; }
+.nomos-site footer { margin: 0; padding: 24px var(--edge) 64px; border-top: 1px solid #16284255; }
+.nomos-site footer a:last-child { margin-left: auto; }
+html:has(.nomos-photo-lightbox[open]) { overflow: hidden; }
+.nomos-photo-lightbox { margin: auto; max-width: 96vw; max-height: 96dvh; background: transparent; color: white; padding: 0; border: none; }
+.nomos-photo-lightbox::backdrop { background: #02070ef2; }
+.nomos-photo-lightbox img { width: auto; height: auto; max-width: 96vw; max-height: calc(96dvh - 56px); }
+.nomos-photo-lightbox button { display: block; margin-left: auto; padding: 10px; min-height: 44px; font-size: 16px; }
+@media (hover: hover) and (pointer: fine) {
+  .nomos-site :is(a,summary,button):hover { color: inherit; text-decoration: underline; text-underline-offset: 4px; box-shadow: none; }
+  .nomos-site .nomos-links a:hover { text-decoration-thickness: 2px; }
+}
+@media (max-width: 800px) {
+  .nomos-band { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .nomos-nav, .nomos-stages { font-size: 14px; gap: 0 16px; }
+  .nomos-nav a:first-child { width: 100%; }
+  .nomos-history .nomos-photo { order: 1; }
+  .nomos-hero .film-frame video { object-position: 55% center; }
+  .nomos-credit { left: var(--edge); right: auto; bottom: 16px; }
+}
