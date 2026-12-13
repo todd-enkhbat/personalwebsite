@@ -3,19 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --paper: #f1ece2;
-  /* Mirrored edges preserve the original grain without visible tile boundaries. */
-  --sheet: linear-gradient(#fff4df78, #fff4df78), url("/paper-assets/printed-stock.webp");
-  --ink: #261f19;
-  --ink-body: #392f27;
-  --ink-soft: #605143;
-  --ink-faint: #746452;
-  --accent: #82283b;
-  --rule: #a9977d;
-  --rule-soft: #c7baaa;
-  --slot: #f4eedf;
-  --slot-border: #bcae98;
-  --slot-warm: #f7f2e8;
+  --paper: #ffffff;
+  --ink: #111111;
+  --ink-body: #333333;
+  --ink-soft: #555555;
+  --ink-faint: #777777;
+  --accent: #8b2942;
+  --rule: #d8d8d4;
+  --rule-soft: #e4e4e0;
+  --slot: #f3f3f1;
+  --slot-border: #bdbdb8;
+  --slot-warm: #f7f7f5;
   --explorer-bg: #f7f2ea;
   --explorer-ink: #241a17;
   --explorer-soft: #6c554b;
@@ -44,10 +42,13 @@ body {
   --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
   font-family: var(--font);
   color: var(--ink);
-  background-color: var(--paper);
-  background-image: var(--sheet);
-  background-size: 840px auto;
-  background-position: center top;
+  background-color: #f4f3ef;
+  background-image: url("/paper-assets/paper-texture.jpg");
+  background-repeat: repeat;
+  /* Source is 682x1024; keep that ratio when tiling so grain stays sharp. */
+  background-size: 420px auto;
+  background-position: 0 0;
+  background-attachment: scroll;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-size: 12px;

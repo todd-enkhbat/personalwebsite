@@ -29,9 +29,8 @@
   border: 1px solid var(--rule-soft);
   border-radius: 10px;
   overflow: hidden;
-  background-color: var(--paper);
-  background-image: var(--sheet);
-  background-size: 840px auto;
+  background: var(--paper, #f4f3ef) url('/paper-assets/paper-texture.jpg') repeat;
+  background-size: 420px auto;
   color: var(--ink);
   box-shadow: 0 24px 90px #211a1933, 0 4px 20px #211a1914;
 }
